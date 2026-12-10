@@ -51,6 +51,7 @@ public/js/lyrics.js   lyrics text rules: normalize, validate, serialize data.js
 public/js/main.js     rendering
 public/css/main.css   styles (light / dark)
 tools/brabbit.js      lyrics tool: Node API + CLI over public/data.js
+lyrics.txt            template for pasting lyrics of a new track
 tests/                node:test unit tests for utils, lyrics tool and data validation
 ```
 
@@ -80,7 +81,9 @@ brabbit fix --dry-run | list --album Encore | show --track "Title" | remove --tr
 
 ## Adding a track
 
-Use `brabbit add` (above), or append an object to `public/data.js` by hand:
+Paste the lyrics into the `lyrics.txt` template (its `#` lines are instructions, the tool skips them), then
+`node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt` and empty the
+template again. Or append an object to `public/data.js` by hand:
 
 ```js
 {"track":"Title","album":"Album","date":"dd.mm.yyyy","text":`lyrics...`},

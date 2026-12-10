@@ -128,6 +128,7 @@ Options:
   --json                  machine-readable output
 
 Without --file/--text the text is read from stdin: paste it, then Ctrl+Z Enter (Windows) or Ctrl+D.
+Lines starting with "#" in a file or stdin are comments. lyrics.txt in the project is a ready template.
 Exit codes: 0 ok, 1 errors found or operation refused, 2 bad usage.`;
 
 const FLAGS = {
@@ -167,12 +168,15 @@ function parseArgs(argv) {
 
 class UsageError extends Error {}
 
+// Lines starting with "#" in a file or stdin are comments (see lyrics.txt), --text is taken as is.
+const withoutComments = text => text.split(/\r?\n/).filter(line => !line.trimStart().startsWith('#')).join('\n');
+
 function readInput(args, positionalFile, io) {
     if (args.text !== undefined) return args.text;
     const source = args.input ?? positionalFile;
-    if (source && source !== '-') return fs.readFileSync(path.resolve(source), 'utf8');
+    if (source && source !== '-') return withoutComments(fs.readFileSync(path.resolve(source), 'utf8'));
     if (io.stdin.isTTY) io.stderr.write('Paste the text, then Ctrl+Z Enter (Windows) or Ctrl+D:\n');
-    return fs.readFileSync(io.stdin.fd ?? 0, 'utf8');
+    return withoutComments(fs.readFileSync(io.stdin.fd ?? 0, 'utf8'));
 }
 
 function hasInput(args, positionalFile, io) {

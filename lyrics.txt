@@ -1,0 +1,6 @@
+# Template for adding a track to public/data.js. Lines starting with "#" are ignored.
+# 1. Paste the lyrics below these comments, as published: line breaks and blank lines are fine.
+# 2. From the project folder run:
+#      node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt
+#    (preview first with --dry-run; check the text with: node tools/brabbit.js check lyrics.txt)
+# 3. Run npm test, then remove the pasted text so only these comments stay in the file.

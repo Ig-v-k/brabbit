@@ -74,6 +74,16 @@ test('cli format reads stdin and applies options', () => {
     assert.equal(result.stdout, 'line one line two\n');
 });
 
+test('cli skips # comment lines of an input file, the lyrics.txt template has no text', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brabbit-txt-'));
+    const input = path.join(dir, 'lyrics.txt');
+    fs.writeFileSync(input, '# how to\r\n  # indented comment\none\n\ntwo # not a comment\n');
+    assert.equal(cli(['format', input]).stdout, 'one two # not a comment\n');
+    assert.equal(cli(['format', '--text', '# kept']).stdout, '# kept\n');
+    const template = path.join(__dirname, '..', 'lyrics.txt');
+    assert.equal(cli(['format', template]).stdout, '\n');
+});
+
 test('cli add from stdin, check, list, show', () => {
     const file = tempData();
     const added = cli(['add', '--data', file, '--track', 'Third', '--album', 'Three', '--date', '03.03.2003'], 'a\nb');
