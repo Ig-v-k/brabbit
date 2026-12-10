@@ -4,7 +4,12 @@
   "description": "Statistics of words in Eminem songs",
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lyrics": "node tools/brabbit.js"
   },
-  "author": "Ihor Vysotskyi"
+  "author": "Ihor Vysotskyi",
+  "bin": {
+    "brabbit": "tools/brabbit.js"
+  },
+  "main": "tools/brabbit.js"
 }

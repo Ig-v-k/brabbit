@@ -5,8 +5,9 @@ document.addEventListener('DOMContentLoaded', onLoad);
 
 function onLoad() {
     version();
-    albumSelect(data);
-    content(data);
+    const songs = data.map(song => Lyrics.makeEntry(song));
+    albumSelect(songs);
+    content(songs);
 }
 
 const byId = (id) => document.getElementById(id);

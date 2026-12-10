@@ -47,14 +47,40 @@ inner apostrophes kept (`don't`, `it's` ≠ `its`), edge apostrophes removed (`'
 index.html            page and metric explanations (references)
 public/data.js        lyrics: [{track, album, date: "dd.mm.yyyy", text}]
 public/js/utils.js    pure statistic functions (no DOM, testable in Node)
+public/js/lyrics.js   lyrics text rules: normalize, validate, serialize data.js
 public/js/main.js     rendering
 public/css/main.css   styles (light / dark)
-tests/                node:test unit tests for utils and data validation
+tools/brabbit.js      lyrics tool: Node API + CLI over public/data.js
+tests/                node:test unit tests for utils, lyrics tool and data validation
 ```
+
+## Lyrics tool
+
+`public/js/lyrics.js` is the single place for text rules (browser global `Lyrics`, Node `require`):
+`normalize` (one line, single spaces, no BOM / invisible characters; options `stripAnnotations`, `fixHomoglyphs`,
+`straightQuotes`, `dashes`), `textIssues` / `entryIssues` / `datasetIssues` (errors vs fixable warnings),
+`makeEntry`, `dataSource` (writes `data.js` in its exact format). The page normalizes every track with it on load,
+`tests/data.test.js` validates the data with it.
+
+`tools/brabbit.js` adds file operations for Node code (`addTrack`, `updateTrack`, `removeTrack`, `fixData`,
+`checkData`, `loadData`, `run`) and the CLI:
+
+```sh
+node tools/brabbit.js help                       # from the project; or from anywhere:
+node C:/path/to/brabbit/tools/brabbit.js help     # or once `npm link`, then just: brabbit help
+
+brabbit add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt   # or paste into stdin
+brabbit update --track "Title" --file lyrics.txt  # also --album, --date, --rename
+brabbit format lyrics.txt --strip-annotations     # normalized text to stdout, pipe friendly
+brabbit check --all                               # whole data.js; exit 1 on errors, --json for scripts
+brabbit fix --dry-run | list --album Encore | show --track "Title" | remove --track "Title"
+```
+
+`--data PATH` (or env `BRABBIT_DATA`) points at another `data.js`, `--dry-run` writes nothing.
 
 ## Adding a track
 
-Append an object to `public/data.js`:
+Use `brabbit add` (above), or append an object to `public/data.js` by hand:
 
 ```js
 {"track":"Title","album":"Album","date":"dd.mm.yyyy","text":`lyrics...`},

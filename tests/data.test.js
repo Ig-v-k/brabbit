@@ -27,6 +27,11 @@ test('no duplicated tracks', () => {
     assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
 });
 
+test('no lyrics errors (cyrillic, line breaks, invisible characters), see: brabbit check --all', () => {
+    const Lyrics = require('../public/js/lyrics.js');
+    assert.deepEqual(Lyrics.errorsOf(Lyrics.datasetIssues(data)), []);
+});
+
 test('no non-latin letters hidden in text (e.g. cyrillic "е")', () => {
     for (const {track, text} of data) {
         const bad = text.match(/[Ѐ-ӿ]/g);
