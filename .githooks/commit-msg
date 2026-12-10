@@ -1,0 +1,3 @@
+#!/bin/sh
+# Conventional Commits check, enabled by: npm run hooks (git config core.hooksPath .githooks)
+exec node "$(git rev-parse --show-toplevel)/tools/checks/commit-message.js" "$1"

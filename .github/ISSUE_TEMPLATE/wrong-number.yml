@@ -1,0 +1,25 @@
+name: Wrong or unclear number
+description: A metric looks wrong, inconsistent or is not explained well
+labels: [accuracy]
+body:
+  - type: input
+    id: metric
+    attributes:
+      label: Metric
+      description: As named on the page (e.g. MATTR, NWI, pronoun focus)
+    validations:
+      required: true
+  - type: input
+    id: selection
+    attributes:
+      label: Selection
+      description: All tracks, an album or a track
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Shown vs expected
+      description: What the page shows, what you expected and why (do not paste lyrics)
+    validations:
+      required: true

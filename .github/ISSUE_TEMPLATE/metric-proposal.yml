@@ -1,0 +1,22 @@
+name: Metric proposal
+description: Suggest a new statistic
+labels: [metric]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: Formula over a word list, range, how to read it (see docs/METRICS.md)
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and sources
+      description: Known biases, references to literature
