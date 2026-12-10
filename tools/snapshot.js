@@ -11,6 +11,7 @@ const crypto = require('node:crypto');
 const Tokenizer = require('../public/js/core/tokenizer.js');
 const Metrics = require('../public/js/core/metrics.js');
 const Stats = require('../public/js/core/stats.js');
+const SYLLABLES = require('../public/syllables.js');
 
 const SNAPSHOT = path.join(__dirname, '..', 'tests', 'snapshots', 'metrics.json');
 
@@ -19,7 +20,7 @@ const hashOf = value => crypto.createHash('sha256').update(JSON.stringify(value)
 /** All selection-level numbers for a list of songs. */
 function selectionMetrics(songs) {
     const words = Stats.wordsOf(songs);
-    const syllables = Metrics.syllables(words);
+    const syllables = Metrics.syllables(words, SYLLABLES.words);
     const characters = Metrics.characterCount(words);
     const pronouns = Metrics.pronounFocus(words);
     return {
@@ -31,7 +32,11 @@ function selectionMetrics(songs) {
         nwi: Metrics.NWI(words),
         repeatInterval: Metrics.repeatInterval(words),
         hapax: Metrics.hapax(words),
-        syllables: {average: Metrics.averageOf(syllables), distribution: syllables},
+        syllables: {
+            average: Metrics.averageOf(syllables),
+            distribution: syllables,
+            dictionaryCoverage: Metrics.syllableCoverage(words, SYLLABLES.words)
+        },
         characters: {average: Metrics.averageOf(characters), distribution: characters},
         pos: Metrics.posCounts(words),
         lexicalDensity: Metrics.lexicalDensity(words),

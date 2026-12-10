@@ -91,8 +91,8 @@ const Metrics = ((Lexicon, Collections) => {
         return {count: once, share: uniques === 0 ? 0 : once / uniques};
     }
 
-    /** Syllables of one word: vowel groups, minus a silent final "e", at least 1. */
-    function syllablesOf(word) {
+    /** Heuristic syllables of one word: vowel groups, minus a silent final "e", at least 1. */
+    function estimateSyllables(word) {
         let count = 0;
         let previousIsVowel = false;
         for (const char of word) {
@@ -109,9 +109,26 @@ const Metrics = ((Lexicon, Collections) => {
         return Math.max(count, 1);
     }
 
-    /** Distribution of words by syllable count: {1: n, 2: n, ...} */
-    function syllables(words) {
-        return Collections.tally(words.map(syllablesOf));
+    /**
+     * Syllables of one word: from the pronunciation dictionary {word: syllables} when known, else estimated.
+     * At least 1: a sung word takes a beat even without a vowel phoneme ("hmm", "shh").
+     */
+    function syllablesOf(word, dictionary = {}) {
+        if (!Object.prototype.hasOwnProperty.call(dictionary, word)) return estimateSyllables(word);
+        return Math.max(dictionary[word], 1);
+    }
+
+    /** Distribution of words by syllable count: {1: n, 2: n, ...}; dictionary as in syllablesOf. */
+    function syllables(words, dictionary = {}) {
+        return Collections.tally(words.map(word => syllablesOf(word, dictionary)));
+    }
+
+    /** Share of words whose syllables come from the dictionary, 0..1. */
+    function syllableCoverage(words, dictionary = {}) {
+        if (words.length === 0) {
+            return 0;
+        }
+        return words.filter(word => Object.prototype.hasOwnProperty.call(dictionary, word)).length / words.length;
     }
 
     /** Distribution of words by character count (apostrophes not counted): {1: n, 2: n, ...} */
@@ -189,7 +206,8 @@ const Metrics = ((Lexicon, Collections) => {
     }
 
     return Object.freeze({
-        MATTR_WINDOW, counts, total, unique, uniqueRatio, NWI, repeatInterval, MATTR, hapax, syllablesOf, syllables,
+        MATTR_WINDOW, counts, total, unique, uniqueRatio, NWI, repeatInterval, MATTR, hapax,
+        estimateSyllables, syllablesOf, syllables, syllableCoverage,
         characterCount, averageOf, pos, posCounts, posCoverage, lexicalDensity, pronounFocus, topWords, rhymes
     });
 })(

@@ -8,6 +8,7 @@
     "check": "node tools/checks/index.js",
     "hooks": "git config core.hooksPath .githooks",
     "lyrics": "node tools/brabbit.js",
+    "dictionary": "node tools/dictionary.js",
     "snapshot": "node tools/snapshot.js --write"
   },
   "author": "Ihor Vysotskyi",

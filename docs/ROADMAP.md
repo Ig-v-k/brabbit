@@ -32,8 +32,7 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 
 - [x] Exclude annotations (`[...]`, `*...*`) from the token stream (shared `core/annotations.js`)
 - [x] Distinguish reduplication (`bye-bye`) from stutters (`l-l-let`) in the tokenizer
-- [ ] Syllables: validate the heuristic against a pronunciation dictionary sample, document the error rate
-  (needs a decision: which dictionary, stored how, license)
+- [x] Syllables: CMU dictionary for known words, heuristic validated (87.5% exact), [ADR-0006](adr/0006-syllable-dictionary.md)
 - [x] POS: report the share of `other` and the dictionary coverage next to the POS line
 - [x] Pronoun focus: define the ratio when there is no second person word (show "only I" instead of ∞)
 - [x] Confidence: the summary warns below 100 words (MATTR window) with the word count

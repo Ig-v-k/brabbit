@@ -19,7 +19,7 @@ One record per line, file format owned by `Lyrics.dataSource` ([ADR-0003](adr/00
 1. Paste the lyrics into [`lyrics.txt`](../lyrics.txt) under its `#` comment lines.
 2. Preview: `node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt --dry-run`
 3. Add: the same command without `--dry-run`.
-4. `npm run snapshot`, `npm test`, then empty `lyrics.txt` back to its comments.
+4. `npm run dictionary`, `npm run snapshot`, `npm test`, then empty `lyrics.txt` back to its comments.
 5. Commit as `data: add "Title"` and add the track under `### Data` in CHANGELOG `[Unreleased]`.
 
 Other operations: `update`, `remove`, `fix`, `check --all`, `list`, `show` (see `node tools/brabbit.js help`).

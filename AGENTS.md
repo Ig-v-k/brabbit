@@ -27,6 +27,7 @@ npm test                      # unit tests (node:test, Node 18+), must stay gree
 npm run check                 # repository checks: changelog format, docs links, ADR index
 npm run hooks                 # once per clone: enable the commit-msg hook (.githooks)
 node tools/brabbit.js help    # lyrics tool: add / update / check / fix tracks in public/data.js
+npm run dictionary            # refresh public/syllables.js (per release, after adding tracks)
 ```
 
 No build step and no runtime dependencies ([ADR-0002](docs/adr/0002-no-build-no-dependencies.md)). Open
@@ -70,6 +71,7 @@ Full version and the current-vs-target module map: [docs/ARCHITECTURE.md](docs/A
 ```
 index.html                 page: metric blocks and their one-line explanations (references)
 public/data.js             tracks: [{track, album, date: "dd.mm.yyyy", text}]
+public/syllables.js        generated syllable dictionary (npm run dictionary, never by hand)
 public/js/lyrics.js        text rules: normalize, validate, serialize data.js (browser + Node)
 public/js/core/            Lexicon, Collections, Tokenizer, Metrics, Stats (pure, browser + Node)
 public/js/ui/              Format, Dom and one module per page block (pure text + render)

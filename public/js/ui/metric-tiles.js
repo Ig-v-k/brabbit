@@ -1,7 +1,7 @@
 // MetricTiles: the "<metric>-val" lines of the statistic list.
 // texts(songs) is pure ({elementId: text}); render(songs) writes it to the page.
 
-const MetricTiles = ((Stats, Metrics, Collections, Format) => {
+const MetricTiles = ((Stats, Metrics, Collections, Format, SYLLABLES) => {
     function evolutionText(songs) {
         const evolution = Stats.evolution(songs);
         if (evolution.trend === 'n/a') {
@@ -32,7 +32,8 @@ const MetricTiles = ((Stats, Metrics, Collections, Format) => {
     function texts(songs) {
         const words = Stats.wordsOf(songs);
         const {count: hapaxCount, share: hapaxShare} = Metrics.hapax(words);
-        const syllables = Metrics.syllables(words);
+        const syllables = Metrics.syllables(words, SYLLABLES.words);
+        const fromDictionary = Metrics.syllableCoverage(words, SYLLABLES.words);
         const characters = Metrics.characterCount(words);
         return {
             'unique-val': `${Format.number(Metrics.unique(words))} words`,
@@ -43,7 +44,8 @@ const MetricTiles = ((Stats, Metrics, Collections, Format) => {
             'repeat-val': `a word returns after ${Format.number(Metrics.repeatInterval(words), 0)} words on average`,
             'hapax-val': `${Format.number(hapaxCount)} words (${Format.percent(hapaxShare)} of vocabulary) used only once`,
             'evolution-val': evolutionText(songs),
-            'syllables-val': `avg ${Format.number(Metrics.averageOf(syllables), 2)} per word. ${Format.distribution(syllables)}`,
+            'syllables-val': `avg ${Format.number(Metrics.averageOf(syllables), 2)} per word. ${Format.distribution(syllables)}. ` +
+                `${Format.percent(fromDictionary)} of words from the CMU pronouncing dictionary, the rest estimated`,
             'character-val': `avg ${Format.number(Metrics.averageOf(characters), 2)} letters per word. ` +
                 Format.distribution(characters, 0.01),
             'pos-val': posText(words),
@@ -61,7 +63,8 @@ const MetricTiles = ((Stats, Metrics, Collections, Format) => {
     typeof Stats !== 'undefined' ? Stats : require('../core/stats.js'),
     typeof Metrics !== 'undefined' ? Metrics : require('../core/metrics.js'),
     typeof Collections !== 'undefined' ? Collections : require('../core/collections.js'),
-    typeof Format !== 'undefined' ? Format : require('./format.js')
+    typeof Format !== 'undefined' ? Format : require('./format.js'),
+    typeof SYLLABLES !== 'undefined' ? SYLLABLES : require('../../syllables.js')
 );
 
 if (typeof module !== 'undefined' && module.exports) {

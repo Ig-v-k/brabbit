@@ -12,3 +12,4 @@ supersedes the old one (and the old one's status says so). Template: [0000-templ
 | [0003](0003-single-source-of-text-rules.md) | Single source of text rules and data format | Accepted |
 | [0004](0004-modular-core.md) | Modular pure core with inward dependencies | Accepted |
 | [0005](0005-change-tracking.md) | Change tracking: Conventional Commits, Keep a Changelog, SemVer | Accepted |
+| [0006](0006-syllable-dictionary.md) | Syllables from a pinned pronunciation dictionary, refreshed per release | Accepted |

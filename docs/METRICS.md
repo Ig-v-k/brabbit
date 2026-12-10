@@ -46,7 +46,7 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 | Metric | Function | Definition | Limitations |
 |---|---|---|---|
-| Syllables | `syllablesOf`, `syllables`, `averageOf` | vowel groups (`aeiouy`), minus a silent final `e` (not after a vowel, not `-le`), minimum 1; distribution and weighted mean | heuristic: `-ed` endings, `y` as a consonant and diphthongs are miscounted |
+| Syllables | `syllablesOf`, `syllables`, `syllableCoverage`, `averageOf` | count from the CMU Pronouncing Dictionary (`public/syllables.js`, [ADR-0006](adr/0006-syllable-dictionary.md)), minimum 1; words not in it (2.9%: slang, names) use `estimateSyllables`: vowel groups (`aeiouy`) minus a silent final `e` (not after a vowel, not `-le`), minimum 1; distribution and weighted mean | the heuristic alone is exact for 87.5% of dictionary words (mean absolute error 0.126) |
 | Characters | `characterCount`, `averageOf` | letters per word, apostrophes not counted; distribution and weighted mean | — |
 
 ## Style
@@ -86,6 +86,6 @@ Below 100 words (the MATTR window) MATTR equals the plain unique ratio; the summ
 
 | Version | Date | Change |
 |---|---|---|
-| 2.1 | 2026-12-10 | annotations are not words (catalogue: −16 words in 4 tracks, −10 unique, MATTR 68.018% → 68.006%); whole-word repeats such as `ooh-ooh` are separate words, no longer collapsed like stutters (+198 words in 20 tracks, MATTR → 67.727%) |
+| 2.1 | 2026-12-10 | annotations are not words (catalogue: −16 words in 4 tracks, −10 unique, MATTR 68.018% → 68.006%); whole-word repeats such as `ooh-ooh` are separate words, no longer collapsed like stutters (+198 words in 20 tracks, MATTR → 67.727%); syllables from the CMU dictionary for 97.1% of words (average 1.258 → 1.248 per word) |
 | 2.0 | 2026-11-23 | TTR shown as a ratio (was a fraction with %); NWI = total / unique; evolution = per-decade MATTR trend with `r` (was always "decreased"); tokenizer handles apostrophes, hyphens, stutters, digits, accents; new: MATTR, repeat interval, hapax, lexical density, pronoun focus, top content words, average syllables and word length |
 | 1.x | 2024 | initial metrics: unique, total, unique ratio, NWI, syllables, characters, POS, evolution, top words |

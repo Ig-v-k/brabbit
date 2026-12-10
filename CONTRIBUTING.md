@@ -61,7 +61,8 @@ metric or feature, patch = fixes and data. To release:
 
 1. Rename `[Unreleased]` to `[X.Y.Z] - yyyy-mm-dd`, add a new empty `[Unreleased]`.
 2. Set `"version"` in `package.json` and `VERSION` in `public/js/version.js` (a test keeps them equal).
-3. `npm test && npm run check`, commit `chore(release): vX.Y.Z`, tag `vX.Y.Z`, push with tags.
+3. `npm run dictionary` (refresh syllables), `npm run snapshot` if numbers moved, note the effect in CHANGELOG.
+4. `npm test && npm run check`, commit `chore(release): vX.Y.Z`, tag `vX.Y.Z`, push with tags.
 
 ## Metrics snapshot
 

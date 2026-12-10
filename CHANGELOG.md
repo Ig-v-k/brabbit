@@ -10,6 +10,8 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 
 - Parts of speech line shows how much of the text the dictionary recognizes.
 - The summary warns when a selection is shorter than the 100-word MATTR window.
+- Syllables come from the CMU Pronouncing Dictionary for 97.1% of words (the rest is estimated), refreshed
+  per release; the syllables line says how many words the dictionary covers.
 
 ### Changed
 
