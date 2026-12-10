@@ -22,12 +22,11 @@ Applied in this order:
 2. Lower case.
 3. Curly quotes, `ʼ` and backtick → `'`.
 4. Tokens containing a digit are dropped (`2Pac`, `24/7`, `'73`).
-5. Stutters collapsed: `x-` followed by a word starting with `x` is removed (`L-l-l-let` → `let`).
+5. Stutters collapsed: `x-` is removed when the chain of `x-` ends in a longer word starting with `x` (`L-l-l-let` → `let`, `It-it's` → `it's`); whole-word repeats stay separate words (`bye-bye` → `bye bye`).
 6. Every character other than `a-z`, `'` and whitespace splits words (hyphens included: `space-bound` → `space bound`).
 7. Apostrophes at word edges removed (`'cause` → `cause`, `lookin'` → `lookin`), inner ones kept (`don't`).
 
 Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
-- reduplications are collapsed like stutters (`bye-bye` → `bye`);
 - `it's` and `its` are different words (intended), but `gonna` is not expanded.
 
 ## Vocabulary
@@ -83,6 +82,6 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 | Version | Date | Change |
 |---|---|---|
-| 2.1 | 2026-12-10 | annotations are not words (catalogue: −16 words in 4 tracks, −10 unique, MATTR 68.018% → 68.006%) |
+| 2.1 | 2026-12-10 | annotations are not words (catalogue: −16 words in 4 tracks, −10 unique, MATTR 68.018% → 68.006%); whole-word repeats such as `ooh-ooh` are separate words, no longer collapsed like stutters (+198 words in 20 tracks, MATTR → 67.727%) |
 | 2.0 | 2026-11-23 | TTR shown as a ratio (was a fraction with %); NWI = total / unique; evolution = per-decade MATTR trend with `r` (was always "decreased"); tokenizer handles apostrophes, hyphens, stutters, digits, accents; new: MATTR, repeat interval, hapax, lexical density, pronoun focus, top content words, average syllables and word length |
 | 1.x | 2024 | initial metrics: unique, total, unique ratio, NWI, syllables, characters, POS, evolution, top words |

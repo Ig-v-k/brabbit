@@ -11,6 +11,8 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 - The page shows the full version number (`v2.1.0`).
 - Methodology 2.1: annotations such as `[*laughs*]` or `*[Dr Dre]*` are no longer counted as words
   (catalogue: 37,785 → 37,769 words, 4,981 → 4,971 unique).
+- Methodology 2.1: whole-word repeats such as `ooh-ooh` or `win-win` count as two words instead of being
+  collapsed like a stutter (catalogue: 37,769 → 37,967 words, MATTR 68.01% → 67.73%).
 
 ## [2.1.0] - 2026-12-10
 

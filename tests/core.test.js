@@ -23,6 +23,8 @@ test('wordsOf normalizes lyrics', () => {
     assert.deepEqual(Tokenizer.wordsOf("'Cause I'm lookin' — clack"), ['cause', "i'm", 'lookin', 'clack']);
     assert.deepEqual(Tokenizer.wordsOf("don't its it's"), ["don't", 'its', "it's"]);
     assert.deepEqual(Tokenizer.wordsOf("   "), []);
+    assert.deepEqual(Tokenizer.wordsOf('Bye-bye ooh-ooh-ooh win-win'), ['bye', 'bye', 'ooh', 'ooh', 'ooh', 'win', 'win']);
+    assert.deepEqual(Tokenizer.wordsOf('b-b-b-baby m-m-mine'), ['baby', 'mine']);
     assert.deepEqual(Tokenizer.wordsOf('go [*slurp*] on *[Guest]* now [Chorus] *laughs* end'), ['go', 'on', 'now', 'end']);
 });
 
