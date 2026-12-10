@@ -1,39 +1,39 @@
 {
   "all": {
     "tracks": 46,
-    "total": 37785,
-    "unique": 4981,
-    "uniqueRatio": 0.13182479820034404,
-    "mattr": 0.6801756620495675,
-    "nwi": 7.585826139329452,
-    "repeatInterval": 1191.2783197171077,
+    "total": 37769,
+    "unique": 4971,
+    "uniqueRatio": 0.1316158754534142,
+    "mattr": 0.6800576055216352,
+    "nwi": 7.59786763226715,
+    "repeatInterval": 1190.343039209708,
     "hapax": {
-      "count": 2888,
-      "share": 0.579803252358964
+      "count": 2879,
+      "share": 0.5791591229128948
     },
     "syllables": {
-      "average": 1.2594680428741565,
+      "average": 1.2594191003203685,
       "distribution": {
-        "1": 30234,
-        "2": 5864,
-        "3": 1198,
+        "1": 30223,
+        "2": 5860,
+        "3": 1197,
         "4": 419,
         "5": 63,
         "6": 7
       }
     },
     "characters": {
-      "average": 3.8432446738123596,
+      "average": 3.8428605470094523,
       "distribution": {
         "1": 2341,
-        "2": 7204,
-        "3": 8174,
-        "4": 9356,
-        "5": 4706,
-        "6": 2639,
-        "7": 1569,
+        "2": 7203,
+        "3": 8171,
+        "4": 9352,
+        "5": 4703,
+        "6": 2636,
+        "7": 1568,
         "8": 879,
-        "9": 421,
+        "9": 420,
         "10": 276,
         "11": 112,
         "12": 69,
@@ -45,7 +45,7 @@
     },
     "pos": {
       "pronoun": 7093,
-      "other": 15950,
+      "other": 15934,
       "verb": 2111,
       "article": 2120,
       "auxiliary": 2369,
@@ -54,7 +54,7 @@
       "determiner": 1200,
       "interjection": 490
     },
-    "lexicalDensity": 0.47799391292841076,
+    "lexicalDensity": 0.4777727766157431,
     "pronounFocus": {
       "i": 3336,
       "you": 1686,
@@ -98,8 +98,8 @@
     ],
     "evolution": {
       "trend": "increased",
-      "perDecade": 0.03158158237538571,
-      "r": 0.5228055558040536,
+      "perDecade": 0.03177239924635469,
+      "r": 0.5254071261286939,
       "periods": [
         {
           "year": 1999,
@@ -109,17 +109,17 @@
         {
           "year": 2000,
           "songs": 4,
-          "mattr": 0.6546003605769231
+          "mattr": 0.6537311633514165
         },
         {
           "year": 2002,
           "songs": 11,
-          "mattr": 0.652948402948403
+          "mattr": 0.6528485254691689
         },
         {
           "year": 2004,
           "songs": 4,
-          "mattr": 0.6803104993597952
+          "mattr": 0.6799967948717949
         },
         {
           "year": 2005,
@@ -163,8 +163,8 @@
         }
       ]
     },
-    "tokens": "e896468ad17bf893",
-    "rhymes": "116c02c2e1a12ae6"
+    "tokens": "8414261d41ab1266",
+    "rhymes": "80da9494132dfb4f"
   },
   "albums": {
     "8 Mile (Soundtrack)": {
@@ -381,20 +381,20 @@
     },
     "Encore": {
       "tracks": 4,
-      "total": 3223,
-      "unique": 809,
-      "uniqueRatio": 0.25100837728824077,
-      "mattr": 0.6803104993597952,
-      "nwi": 3.983930778739184,
-      "repeatInterval": 192.12800331400166,
+      "total": 3219,
+      "unique": 808,
+      "uniqueRatio": 0.25100963031997514,
+      "mattr": 0.6799967948717949,
+      "nwi": 3.983910891089109,
+      "repeatInterval": 191.23973454997926,
       "hapax": {
         "count": 472,
-        "share": 0.5834363411619283
+        "share": 0.5841584158415841
       },
       "syllables": {
-        "average": 1.26497052435619,
+        "average": 1.2652997825411618,
         "distribution": {
-          "1": 2556,
+          "1": 2552,
           "2": 524,
           "3": 102,
           "4": 38,
@@ -402,13 +402,13 @@
         }
       },
       "characters": {
-        "average": 3.8510704312752093,
+        "average": 3.851506679092886,
         "distribution": {
           "1": 174,
-          "2": 647,
-          "3": 687,
-          "4": 775,
-          "5": 417,
+          "2": 646,
+          "3": 686,
+          "4": 774,
+          "5": 416,
           "6": 244,
           "7": 138,
           "8": 50,
@@ -422,14 +422,14 @@
         "interjection": 45,
         "pronoun": 606,
         "verb": 175,
-        "other": 1383,
+        "other": 1379,
         "auxiliary": 214,
         "preposition": 372,
         "conjunction": 172,
         "determiner": 103,
         "article": 153
       },
-      "lexicalDensity": 0.4834005584858827,
+      "lexicalDensity": 0.4827586206896552,
       "pronounFocus": {
         "i": 219,
         "you": 172,
@@ -479,12 +479,12 @@
           {
             "year": 2004,
             "songs": 4,
-            "mattr": 0.6803104993597952
+            "mattr": 0.6799967948717949
           }
         ]
       },
-      "tokens": "a3b7a3772f9b6e85",
-      "rhymes": "6eee238eccbd1522"
+      "tokens": "17f5e8d1d6c16903",
+      "rhymes": "53cd53010897ecc5"
     },
     "Kamikaze": {
       "tracks": 2,
@@ -1154,20 +1154,20 @@
     },
     "The Eminem Show": {
       "tracks": 10,
-      "total": 8252,
-      "unique": 1676,
-      "uniqueRatio": 0.20310227823557925,
-      "mattr": 0.6515957316325278,
-      "nwi": 4.923627684964201,
-      "repeatInterval": 350.7443734793187,
+      "total": 8250,
+      "unique": 1674,
+      "uniqueRatio": 0.2029090909090909,
+      "mattr": 0.651485707275181,
+      "nwi": 4.92831541218638,
+      "repeatInterval": 350.6497871046229,
       "hapax": {
-        "count": 1034,
-        "share": 0.616945107398568
+        "count": 1032,
+        "share": 0.6164874551971327
       },
       "syllables": {
-        "average": 1.2762966553562773,
+        "average": 1.2763636363636364,
         "distribution": {
-          "1": 6521,
+          "1": 6519,
           "2": 1320,
           "3": 290,
           "4": 104,
@@ -1175,12 +1175,12 @@
         }
       },
       "characters": {
-        "average": 3.911051866214251,
+        "average": 3.911151515151515,
         "distribution": {
           "1": 436,
           "2": 1552,
-          "3": 1715,
-          "4": 2156,
+          "3": 1714,
+          "4": 2155,
           "5": 1034,
           "6": 533,
           "7": 384,
@@ -1194,7 +1194,7 @@
         }
       },
       "pos": {
-        "other": 3535,
+        "other": 3533,
         "pronoun": 1498,
         "auxiliary": 575,
         "determiner": 269,
@@ -1204,7 +1204,7 @@
         "conjunction": 471,
         "article": 388
       },
-      "lexicalDensity": 0.4883664566165778,
+      "lexicalDensity": 0.48824242424242426,
       "pronounFocus": {
         "i": 700,
         "you": 368,
@@ -1254,47 +1254,47 @@
           {
             "year": 2002,
             "songs": 10,
-            "mattr": 0.6515957316325278
+            "mattr": 0.651485707275181
           }
         ]
       },
-      "tokens": "4adbc531f5a77f7b",
-      "rhymes": "fa929dbb7a0a43fc"
+      "tokens": "f3a64b318749aef4",
+      "rhymes": "60acd4a9292a537c"
     },
     "The Marshall Mathers LP": {
       "tracks": 4,
-      "total": 3427,
-      "unique": 889,
-      "uniqueRatio": 0.25941056317478844,
-      "mattr": 0.6546003605769231,
-      "nwi": 3.8548931383577054,
-      "repeatInterval": 189.71315996847912,
+      "total": 3417,
+      "unique": 881,
+      "uniqueRatio": 0.2578285045361428,
+      "mattr": 0.6537311633514165,
+      "nwi": 3.8785471055618617,
+      "repeatInterval": 189.50236593059938,
       "hapax": {
-        "count": 561,
-        "share": 0.6310461192350956
+        "count": 554,
+        "share": 0.6288308740068105
       },
       "syllables": {
-        "average": 1.2238109133352786,
+        "average": 1.2227099795141938,
         "distribution": {
-          "1": 2823,
-          "2": 477,
-          "3": 93,
+          "1": 2818,
+          "2": 473,
+          "3": 92,
           "4": 32,
           "5": 2
         }
       },
       "characters": {
-        "average": 3.770936679311351,
+        "average": 3.7658764998536727,
         "distribution": {
           "1": 257,
           "2": 640,
-          "3": 729,
-          "4": 849,
-          "5": 453,
-          "6": 229,
-          "7": 117,
+          "3": 728,
+          "4": 847,
+          "5": 451,
+          "6": 226,
+          "7": 116,
           "8": 86,
-          "9": 34,
+          "9": 33,
           "10": 19,
           "11": 8,
           "12": 5,
@@ -1304,7 +1304,7 @@
       "pos": {
         "auxiliary": 222,
         "pronoun": 687,
-        "other": 1420,
+        "other": 1410,
         "article": 208,
         "preposition": 348,
         "determiner": 108,
@@ -1312,7 +1312,7 @@
         "interjection": 21,
         "verb": 184
       },
-      "lexicalDensity": 0.4680478552669974,
+      "lexicalDensity": 0.46649107404155693,
       "pronounFocus": {
         "i": 320,
         "you": 176,
@@ -1362,12 +1362,12 @@
           {
             "year": 2000,
             "songs": 4,
-            "mattr": 0.6546003605769231
+            "mattr": 0.6537311633514165
           }
         ]
       },
-      "tokens": "1d505ea2d84f8470",
-      "rhymes": "7373da7ace79baac"
+      "tokens": "ef0167a7c8411da7",
+      "rhymes": "7d7e58e5304f9e0b"
     },
     "The Marshall Mathers LP 2": {
       "tracks": 3,
@@ -1702,11 +1702,11 @@
       "track": "The Real Slim Shady",
       "album": "The Marshall Mathers LP",
       "year": 2000,
-      "total": 1019,
-      "unique": 350,
-      "ratio": 0.3434739941118744,
-      "mattr": 0.6409673913043479,
-      "tokens": "ccab5dbc82d1f10a"
+      "total": 1010,
+      "unique": 343,
+      "ratio": 0.33960396039603963,
+      "mattr": 0.6381778265642152,
+      "tokens": "25307685cb0bb761"
     },
     "Stan": {
       "track": "Stan",
@@ -1902,11 +1902,11 @@
       "track": "Hailie's Song",
       "album": "The Eminem Show",
       "year": 2002,
-      "total": 618,
-      "unique": 279,
-      "ratio": 0.45145631067961167,
-      "mattr": 0.7177071290944123,
-      "tokens": "52205e7da93e34f7"
+      "total": 616,
+      "unique": 277,
+      "ratio": 0.4496753246753247,
+      "mattr": 0.7162282398452611,
+      "tokens": "c1042e7a6f1283da"
     },
     "Cold Wind Blows": {
       "track": "Cold Wind Blows",
@@ -1972,11 +1972,11 @@
       "track": "Criminal",
       "album": "The Marshall Mathers LP",
       "year": 2000,
-      "total": 1043,
-      "unique": 375,
-      "ratio": 0.3595397890699904,
-      "mattr": 0.6500529661016949,
-      "tokens": "e9d4e0c50a1d831f"
+      "total": 1042,
+      "unique": 374,
+      "ratio": 0.35892514395393477,
+      "mattr": 0.6495546129374337,
+      "tokens": "a7767063c56c8bef"
     },
     "Discombobulated": {
       "track": "Discombobulated",
@@ -2042,11 +2042,11 @@
       "track": "Just Lose It",
       "album": "Encore",
       "year": 2004,
-      "total": 678,
-      "unique": 258,
-      "ratio": 0.3805309734513274,
-      "mattr": 0.6938687392055267,
-      "tokens": "4cc10aa46a85f526"
+      "total": 674,
+      "unique": 256,
+      "ratio": 0.3798219584569733,
+      "mattr": 0.6922608695652174,
+      "tokens": "67746da7326919f2"
     }
   }
 }

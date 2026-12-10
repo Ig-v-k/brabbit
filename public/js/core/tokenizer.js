@@ -1,8 +1,9 @@
 // Tokenizer: lyrics text -> normalized words. The rules are documented in docs/METRICS.md#tokenization.
 
-const Tokenizer = (() => {
+const Tokenizer = ((Annotations) => {
     /**
      * Splits lyrics into normalized words.
+ * - annotations are not words ("[*laughs*]", "*[Dr Dre]*", see Annotations)
      * - lower case, curly quotes -> ', accents removed ("Déjà" -> "deja")
      * - tokens containing digits are dropped ("2Pac", "24/7", "'73")
      * - stutters are collapsed ("L-l-l-let" -> "let", "My-my-myself" -> "myself")
@@ -10,7 +11,7 @@ const Tokenizer = (() => {
      * - apostrophes inside a word are kept ("don't", "it's"), on the edges removed ("'cause" -> "cause", "lookin'" -> "lookin")
      */
     function wordsOf(text) {
-        return text
+        return Annotations.strip(text)
             .normalize('NFD').replace(/[̀-ͯ]/g, '')
             .toLowerCase()
             .replace(/[‘’ʼ`]/g, "'")
@@ -24,7 +25,7 @@ const Tokenizer = (() => {
     }
 
     return Object.freeze({wordsOf});
-})();
+})(typeof Annotations !== 'undefined' ? Annotations : require('./annotations.js'));
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = Tokenizer;

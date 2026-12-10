@@ -5,7 +5,16 @@ const Metrics = require('../public/js/core/metrics.js');
 const Stats = require('../public/js/core/stats.js');
 const Collections = require('../public/js/core/collections.js');
 
+const Annotations = require('../public/js/core/annotations.js');
+
 const words = text => Tokenizer.wordsOf(text);
+
+test('Annotations: find and strip non-sung marks', () => {
+    const text = 'a [Intro] b *[Guest]* c [*clap*] d *laughs* e';
+    assert.deepEqual(Annotations.find(text), ['[Intro]', '*[Guest]*', '[*clap*]', '*laughs*']);
+    assert.equal(Annotations.strip(text).replace(/\s+/g, ' '), 'a b c d e');
+    assert.deepEqual(Annotations.find('no marks (background) here'), []);
+});
 
 test('wordsOf normalizes lyrics', () => {
     assert.deepEqual(Tokenizer.wordsOf("L-l-l-let My-my-myself It-it’s"), ['let', 'myself', "it's"]);
@@ -14,6 +23,7 @@ test('wordsOf normalizes lyrics', () => {
     assert.deepEqual(Tokenizer.wordsOf("'Cause I'm lookin' — clack"), ['cause', "i'm", 'lookin', 'clack']);
     assert.deepEqual(Tokenizer.wordsOf("don't its it's"), ["don't", 'its', "it's"]);
     assert.deepEqual(Tokenizer.wordsOf("   "), []);
+    assert.deepEqual(Tokenizer.wordsOf('go [*slurp*] on *[Guest]* now [Chorus] *laughs* end'), ['go', 'on', 'now', 'end']);
 });
 
 test('counts, total, unique', () => {

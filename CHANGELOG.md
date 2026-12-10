@@ -9,6 +9,8 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 ### Changed
 
 - The page shows the full version number (`v2.1.0`).
+- Methodology 2.1: annotations such as `[*laughs*]` or `*[Dr Dre]*` are no longer counted as words
+  (catalogue: 37,785 → 37,769 words, 4,981 → 4,971 unique).
 
 ## [2.1.0] - 2026-12-10
 

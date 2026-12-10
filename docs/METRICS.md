@@ -4,7 +4,7 @@ The source of truth for every number on the page. Code (`public/js/core/`: `Toke
 without the other is a bug. One-line explanations on the page (`index.html`, `#references`) are summaries of these
 entries.
 
-**Methodology version: 2.0** (see the [log](#methodology-log)). Numbers are comparable only within one methodology
+**Methodology version: 2.1** (see the [log](#methodology-log)). Numbers are comparable only within one methodology
 version.
 
 ## Conventions
@@ -17,6 +17,7 @@ version.
 
 Applied in this order:
 
+0. Annotations removed: `[Chorus]`, `*[Dr Dre]*`, `[*laughs*]`, `*laughs*` (`Annotations`, shared with the text rules). Background vocals in parentheses are sung and stay.
 1. Unicode NFD, combining accents removed (`Déjà` → `deja`).
 2. Lower case.
 3. Curly quotes, `ʼ` and backtick → `'`.
@@ -26,7 +27,6 @@ Applied in this order:
 7. Apostrophes at word edges removed (`'cause` → `cause`, `lookin'` → `lookin`), inner ones kept (`don't`).
 
 Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
-- annotations such as `[*slurp*]` or `*[Dr Dre]*` are counted as words;
 - reduplications are collapsed like stutters (`bye-bye` → `bye`);
 - `it's` and `its` are different words (intended), but `gonna` is not expanded.
 
@@ -83,5 +83,6 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 | Version | Date | Change |
 |---|---|---|
+| 2.1 | 2026-12-10 | annotations are not words (catalogue: −16 words in 4 tracks, −10 unique, MATTR 68.018% → 68.006%) |
 | 2.0 | 2026-11-23 | TTR shown as a ratio (was a fraction with %); NWI = total / unique; evolution = per-decade MATTR trend with `r` (was always "decreased"); tokenizer handles apostrophes, hyphens, stutters, digits, accents; new: MATTR, repeat interval, hapax, lexical density, pronoun focus, top content words, average syllables and word length |
 | 1.x | 2024 | initial metrics: unique, total, unique ratio, NWI, syllables, characters, POS, evolution, top words |

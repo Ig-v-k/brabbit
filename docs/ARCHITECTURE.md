@@ -50,6 +50,7 @@ Rules:
 |---|---|---|
 | `public/data.js` | data | ok, written by the lyrics tool |
 | `public/js/lyrics.js` | lyrics | ok, single source of text rules ([ADR-0003](adr/0003-single-source-of-text-rules.md)) |
+| `public/js/core/annotations.js` | lexicon (text marks) | ok: `Annotations`, the one pattern of non-sung marks, used by `Tokenizer` and `Lyrics` |
 | `public/js/core/lexicon.js` | lexicon | ok: `Lexicon`, word lists only |
 | `public/js/core/collections.js` | shared helpers | ok: `Collections`, generic array helpers, no domain knowledge |
 | `public/js/core/tokenizer.js` | tokenizer | ok: `Tokenizer.wordsOf` |

@@ -1,7 +1,7 @@
 // Lyrics text service: normalization, validation and data.js serialization.
 // No DOM and no file system here: the same code runs in the browser (global `Lyrics`) and in Node (require).
 
-const Lyrics = (() => {
+const Lyrics = ((Annotations) => {
     const CYRILLIC = /[Ѐ-ӿ]/g;
     // Cyrillic letters that look like latin ones (copy-paste from some lyrics sites).
     const HOMOGLYPHS = {
@@ -13,8 +13,6 @@ const Lyrics = (() => {
     const INVISIBLE = /[\u00AD\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
     const SPACES = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g;
     const LINE_BREAKS = /[\r\n\u2028\u2029]/;
-    // "[Chorus]", "[Verse 1: Eminem]", "*[Dr Dre]*", "[*fart sound*]", "*laughs*"
-    const ANNOTATIONS = /\*?\[[^\]\n]*\]\*?|\*[^*\n]+\*/g;
     const DATE = /^(\d{2})\.(\d{2})\.(\d{4})$/;
     const FIELDS = ['track', 'album', 'date', 'text'];
     const FIRST_YEAR = 1988;
@@ -30,7 +28,7 @@ const Lyrics = (() => {
      */
     function normalize(raw, options = {}) {
         let text = String(raw ?? '').replace(INVISIBLE, '').replace(SPACES, ' ');
-        if (options.stripAnnotations) text = text.replace(ANNOTATIONS, ' ');
+        if (options.stripAnnotations) text = Annotations.strip(text);
         if (options.fixHomoglyphs) text = fixHomoglyphs(text);
         if (options.straightQuotes) text = text.replace(/[‘’‚‛′]/g, "'").replace(/[“”„‟″]/g, '"');
         if (options.dashes) text = text.replace(/[—–]/g, '-');
@@ -158,7 +156,7 @@ const Lyrics = (() => {
         normalize, fixHomoglyphs, textIssues, dateIssues, entryIssues, datasetIssues, errorsOf,
         makeEntry, escapeTemplate, entrySource, dataSource, findIndex, summary, FIELDS
     };
-})();
+})(typeof Annotations !== 'undefined' ? Annotations : require('./core/annotations.js'));
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = Lyrics;

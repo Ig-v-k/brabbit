@@ -30,7 +30,7 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 
 ## Phase 2 — Accuracy
 
-- [ ] Exclude annotations (`[...]`, `*...*`) from the token stream (use `Lyrics.normalize` rules, do not duplicate)
+- [x] Exclude annotations (`[...]`, `*...*`) from the token stream (shared `core/annotations.js`)
 - [ ] Distinguish reduplication (`bye-bye`) from stutters (`l-l-let`) in the tokenizer
 - [ ] Syllables: validate the heuristic against a pronunciation dictionary sample, document the error rate
 - [ ] POS: report the share of `other` and the dictionary coverage next to the POS line
