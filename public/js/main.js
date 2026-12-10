@@ -31,8 +31,8 @@ function distribution(counts, min = 0.005) {
 
 function albumSelect(songs) {
     const select = byId('album');
-    const albums = [...new Set(arrayOf(songs, 'album'))]
-        .map(album => ({album, year: Math.min(...songs.filter(s => s.album === album).map(s => yearOf(s.date)))}))
+    const albums = [...new Set(Collections.pluck(songs, 'album'))]
+        .map(album => ({album, year: Math.min(...songs.filter(s => s.album === album).map(s => Stats.yearOf(s.date)))}))
         .sort((a, b) => a.year - b.year);
     for (const {album, year} of albums) {
         const count = songs.filter(s => s.album === album).length;
@@ -45,22 +45,22 @@ function albumSelect(songs) {
 }
 
 function content(songs) {
-    const words = textOf(arrayOf(songs, 'text'));
+    const words = Stats.wordsOf(songs);
 
-    const uniqueWords = () => setText('unique-val', `${num(unique(words))} words`);
-    const totalWords = () => setText('total-val', `${num(total(words))} words`);
-    const uniqueRatioWords = () => setText('uniqueRatio-val', pct(uniqueRatio(words), 2));
-    const mattrWords = () => setText('mattr-val', pct(MATTR(words), 2));
-    const NWIWords = () => setText('nwi-val', `a new word every ${num(NWI(words), 2)} words`);
-    const repeatWords = () => setText('repeat-val', `a word returns after ${num(repeatInterval(words), 0)} words on average`);
+    const uniqueWords = () => setText('unique-val', `${num(Metrics.unique(words))} words`);
+    const totalWords = () => setText('total-val', `${num(Metrics.total(words))} words`);
+    const uniqueRatioWords = () => setText('uniqueRatio-val', pct(Metrics.uniqueRatio(words), 2));
+    const mattrWords = () => setText('mattr-val', pct(Metrics.MATTR(words), 2));
+    const NWIWords = () => setText('nwi-val', `a new word every ${num(Metrics.NWI(words), 2)} words`);
+    const repeatWords = () => setText('repeat-val', `a word returns after ${num(Metrics.repeatInterval(words), 0)} words on average`);
 
     function hapaxWords() {
-        const {count, share} = hapax(words);
+        const {count, share} = Metrics.hapax(words);
         setText('hapax-val', `${num(count)} words (${pct(share)} of vocabulary) used only once`);
     }
 
     function evolutionWords() {
-        const evol = evolution(songs);
+        const evol = Stats.evolution(songs);
         if (evol.trend === 'n/a') {
             const years = evol.periods.map(p => p.year).join(', ');
             setText('evolution-val', `n/a, selection covers a single year (${years})`);
@@ -73,46 +73,46 @@ function content(songs) {
     }
 
     function syllableCountWords() {
-        const counts = syllables(words);
-        setText('syllables-val', `avg ${num(averageOf(counts), 2)} per word. ${distribution(counts)}`);
+        const counts = Metrics.syllables(words);
+        setText('syllables-val', `avg ${num(Metrics.averageOf(counts), 2)} per word. ${distribution(counts)}`);
     }
 
     function characterCountWords() {
-        const counts = characterCount(words);
-        setText('character-val', `avg ${num(averageOf(counts), 2)} letters per word. ${distribution(counts, 0.01)}`);
+        const counts = Metrics.characterCount(words);
+        setText('character-val', `avg ${num(Metrics.averageOf(counts), 2)} letters per word. ${distribution(counts, 0.01)}`);
     }
 
     function posWords() {
-        const tags = pos(words);
+        const tags = Metrics.pos(words);
         const posCounts = {};
         for (const {tag} of tags) {
             posCounts[tag] = (posCounts[tag] || 0) + 1;
         }
-        const format = sortBy(Object.entries(posCounts), 'desc')
+        const format = Collections.sortBy(Object.entries(posCounts), 'desc')
             .map(([tag, count]) => `${tag}: ${pct(count / tags.length)}`)
             .join(', ');
         setText('pos-val', format);
     }
 
-    const lexicalWords = () => setText('lexical-val', `${pct(lexicalDensity(words))} content words`);
+    const lexicalWords = () => setText('lexical-val', `${pct(Metrics.lexicalDensity(words))} content words`);
 
     function pronounWords() {
-        const {i, you, ratio} = pronounFocus(words);
+        const {i, you, ratio} = Metrics.pronounFocus(words);
         const times = Number.isFinite(ratio) ? `${num(ratio, 2)}×` : '∞';
         setText('pronoun-val', `"I" ${num(i)} vs "you" ${num(you)}, ratio ${times}`);
     }
 
-    const top3 = () => setText('top3-val', ranked(topWords(words, 3)));
-    const top5Content = () => setText('top5content-val', ranked(topWords(words, 5, true)));
+    const top3 = () => setText('top3-val', ranked(Metrics.topWords(words, 3)));
+    const top5Content = () => setText('top5content-val', ranked(Metrics.topWords(words, 5, true)));
 
     function summary() {
-        const stats = songs.map(trackStats).sort((a, b) => b.mattr - a.mattr);
+        const stats = songs.map(Stats.trackStats).sort((a, b) => b.mattr - a.mattr);
         const richest = stats[0];
         const poorest = stats[stats.length - 1];
-        const {share} = hapax(words);
-        const {ratio} = pronounFocus(words);
-        let text = `${songs.length} ${songs.length === 1 ? 'track' : 'tracks'}, ${num(total(words))} words. ` +
-            `A new word appears every ${num(NWI(words), 1)} words and ${pct(share, 0)} of the vocabulary is used only once. `;
+        const {share} = Metrics.hapax(words);
+        const {ratio} = Metrics.pronounFocus(words);
+        let text = `${songs.length} ${songs.length === 1 ? 'track' : 'tracks'}, ${num(Metrics.total(words))} words. ` +
+            `A new word appears every ${num(Metrics.NWI(words), 1)} words and ${pct(share, 0)} of the vocabulary is used only once. `;
         if (Number.isFinite(ratio)) {
             text += `"I" is said ${num(ratio, 1)}× more often than "you". `;
         }
@@ -130,7 +130,7 @@ function content(songs) {
         t.replaceChildren();
         const title = document.createElement('b');
         title.textContent = `Tracks (${songs.length}): `;
-        t.append(title, arrayOf(songs, 'track').join(' • '));
+        t.append(title, Collections.pluck(songs, 'track').join(' • '));
     }
 
     uniqueWords();
@@ -166,7 +166,7 @@ function tracksTable(songs) {
         ['ratio', 'Unique ratio', s => pct(s.ratio)],
         ['mattr', 'MATTR', s => pct(s.mattr)],
     ];
-    const stats = songs.map(trackStats);
+    const stats = songs.map(Stats.trackStats);
     const table = byId('tracks-table');
 
     function draw() {
@@ -215,24 +215,9 @@ function version() {
 
 function mixWords() {
     const text = byId('text');
-    text.textContent = mix(text.textContent);
+    text.textContent = Collections.shuffle(Tokenizer.wordsOf(text.textContent)).join(' ');
 }
 
 function openDialogBy(id) {
     byId(id).showModal();
-}
-
-/** Rhyme patterns per track (experimental, not displayed yet). */
-function trackRhymes(tracks) {
-    const stats = {};
-    for (const line of arrayOf(tracks, 'text')) {
-        const beats = rhymes(wordsOf(line));
-        for (const group in beats) {
-            if (beats[group].length > 1) {
-                const pattern = group.repeat(beats[group].length);
-                stats[pattern] = (stats[pattern] || 0) + 1;
-            }
-        }
-    }
-    return stats;
 }

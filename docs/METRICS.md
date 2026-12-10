@@ -1,6 +1,6 @@
 # Metrics catalogue
 
-The source of truth for every number on the page. Code (`public/js/utils.js`) must match this file; a change in one
+The source of truth for every number on the page. Code (`public/js/core/`: `Tokenizer`, `Metrics`, `Stats`) must match this file; a change in one
 without the other is a bug. One-line explanations on the page (`index.html`, `#references`) are summaries of these
 entries.
 
@@ -13,7 +13,7 @@ version.
 - Ratios are in `0..1` and shown as percentages; "pp" = percentage points.
 - Every metric works on any selection: one track, an album, a year, the whole catalogue.
 
-## Tokenization (`wordsOf`)
+## Tokenization (`Tokenizer.wordsOf`)
 
 Applied in this order:
 
@@ -68,7 +68,7 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 ## Per track (tracks table)
 
-`trackStats(song)` → `{track, album, year, total, unique, ratio, mattr}` with the definitions above.
+`Stats.trackStats(song)` → `{track, album, year, total, unique, ratio, mattr}` with the definitions above.
 
 ## Adding or changing a metric
 

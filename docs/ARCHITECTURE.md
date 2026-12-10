@@ -50,7 +50,11 @@ Rules:
 |---|---|---|
 | `public/data.js` | data | ok, written by the lyrics tool |
 | `public/js/lyrics.js` | lyrics | ok, single source of text rules ([ADR-0003](adr/0003-single-source-of-text-rules.md)) |
-| `public/js/utils.js` | lexicon + tokenizer + metrics + stats + UI helpers | **mixed**, split planned ([ROADMAP](ROADMAP.md#phase-1--modular-core)) |
+| `public/js/core/lexicon.js` | lexicon | ok: `Lexicon`, word lists only |
+| `public/js/core/collections.js` | shared helpers | ok: `Collections`, generic array helpers, no domain knowledge |
+| `public/js/core/tokenizer.js` | tokenizer | ok: `Tokenizer.wordsOf` |
+| `public/js/core/metrics.js` | metrics | ok: `Metrics`, every function takes a word array |
+| `public/js/core/stats.js` | stats | ok: `Stats`, selections, per-track rows, trends |
 | `public/js/main.js` | UI | mixes formatting, aggregation calls and DOM writes; split planned |
 | `tools/brabbit.js` | tools | ok: Node API over `lyrics.js` + CLI |
 | `tools/checks/*.js` | tools | ok: one check per file, pure `check()` + thin CLI |
@@ -63,6 +67,7 @@ Each file exposes **one namespace object** (like `Lyrics`) and `module.exports` 
 | Target file | Namespace | Responsibility |
 |---|---|---|
 | `public/js/core/lexicon.js` | `Lexicon` | word lists and sets; no logic |
+| `public/js/core/collections.js` | `Collections` | generic array helpers used by any layer |
 | `public/js/core/tokenizer.js` | `Tokenizer` | `wordsOf(text)` and its documented rules |
 | `public/js/core/metrics.js` | `Metrics` | functions `(words) -> number or plain object` |
 | `public/js/core/stats.js` | `Stats` | records -> word lists per track/album/year, trends, regression |

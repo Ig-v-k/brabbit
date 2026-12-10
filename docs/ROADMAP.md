@@ -18,13 +18,15 @@ Target map: [ARCHITECTURE.md](ARCHITECTURE.md#target-module-map). Behaviour must
 current numbers identical (add a snapshot test of the page numbers for the whole catalogue first).
 
 - [x] Snapshot test: all metric values for the full catalogue, per album and per track (`tools/snapshot.js`)
-- [ ] `core/lexicon.js`: word lists out of `utils.js`
-- [ ] `core/tokenizer.js`: `wordsOf`
-- [ ] `core/metrics.js`: metric functions take a word array (tokenize once per selection, not per metric)
-- [ ] `core/stats.js`: `trackStats`, `MATTRPeriods`, `evolution`, `linearRegression`, `yearOf`, selections by album/year
+- [x] `core/lexicon.js`: word lists out of `utils.js`
+- [x] `core/tokenizer.js`: `wordsOf`
+- [x] `core/metrics.js`: metric functions take a word array (tokenize once per selection, not per metric)
+- [x] `core/stats.js`: `trackStats`, `MATTRPeriods`, `evolution`, `linearRegression`, `yearOf`, selections by album
+- [x] `core/collections.js`: generic array helpers (`pluck`, `sortBy`, `tally`, `shuffle`)
+- [x] Page smoke test: scripts of `index.html` run in order on a DOM stub
 - [ ] `ui/format.js` + one file per page block; `main.js` becomes the composition root
 - [ ] Single version source: page version read from one constant generated from `package.json` (no `vrsn` drift)
-- [ ] Remove `utils.js` once empty; update tests to import the new modules
+- [x] Remove `utils.js`; tests import the new modules
 
 ## Phase 2 — Accuracy
 

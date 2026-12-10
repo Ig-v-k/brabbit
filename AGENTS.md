@@ -71,7 +71,7 @@ Full version and the current-vs-target module map: [docs/ARCHITECTURE.md](docs/A
 index.html                 page: metric blocks and their one-line explanations (references)
 public/data.js             tracks: [{track, album, date: "dd.mm.yyyy", text}]
 public/js/lyrics.js        text rules: normalize, validate, serialize data.js (browser + Node)
-public/js/utils.js         tokenizer, lexicons, metrics, aggregation (to be split, see ROADMAP)
+public/js/core/            Lexicon, Collections, Tokenizer, Metrics, Stats (pure, browser + Node)
 public/js/main.js          rendering
 tools/brabbit.js           lyrics tool: Node API + CLI
 tools/checks/              repository checks (commit message, changelog, docs links, ADR index)

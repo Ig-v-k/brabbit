@@ -8,43 +8,39 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const core = require('../public/js/utils.js');
+const Tokenizer = require('../public/js/core/tokenizer.js');
+const Metrics = require('../public/js/core/metrics.js');
+const Stats = require('../public/js/core/stats.js');
 
 const SNAPSHOT = path.join(__dirname, '..', 'tests', 'snapshots', 'metrics.json');
 
 const hashOf = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 
-function tagCounts(tags) {
-    const result = {};
-    for (const {tag} of tags) result[tag] = (result[tag] || 0) + 1;
-    return result;
-}
-
 /** All selection-level numbers for a list of songs. */
 function selectionMetrics(songs) {
-    const words = core.textOf(core.arrayOf(songs, 'text'));
-    const syllables = core.syllables(words);
-    const characters = core.characterCount(words);
-    const pronouns = core.pronounFocus(words);
+    const words = Stats.wordsOf(songs);
+    const syllables = Metrics.syllables(words);
+    const characters = Metrics.characterCount(words);
+    const pronouns = Metrics.pronounFocus(words);
     return {
         tracks: songs.length,
-        total: core.total(words),
-        unique: core.unique(words),
-        uniqueRatio: core.uniqueRatio(words),
-        mattr: core.MATTR(words),
-        nwi: core.NWI(words),
-        repeatInterval: core.repeatInterval(words),
-        hapax: core.hapax(words),
-        syllables: {average: core.averageOf(syllables), distribution: syllables},
-        characters: {average: core.averageOf(characters), distribution: characters},
-        pos: tagCounts(core.pos(words)),
-        lexicalDensity: core.lexicalDensity(words),
+        total: Metrics.total(words),
+        unique: Metrics.unique(words),
+        uniqueRatio: Metrics.uniqueRatio(words),
+        mattr: Metrics.MATTR(words),
+        nwi: Metrics.NWI(words),
+        repeatInterval: Metrics.repeatInterval(words),
+        hapax: Metrics.hapax(words),
+        syllables: {average: Metrics.averageOf(syllables), distribution: syllables},
+        characters: {average: Metrics.averageOf(characters), distribution: characters},
+        pos: Metrics.posCounts(words),
+        lexicalDensity: Metrics.lexicalDensity(words),
         pronounFocus: {...pronouns, ratio: Number.isFinite(pronouns.ratio) ? pronouns.ratio : String(pronouns.ratio)},
-        topWords: core.topWords(words, 3),
-        topContentWords: core.topWords(words, 5, true),
-        evolution: core.evolution(songs),
-        tokens: hashOf(core.wordsOf(words)),
-        rhymes: hashOf(core.rhymes(core.wordsOf(words)))
+        topWords: Metrics.topWords(words, 3),
+        topContentWords: Metrics.topWords(words, 5, true),
+        evolution: Stats.evolution(songs),
+        tokens: hashOf(words),
+        rhymes: hashOf(Metrics.rhymes(words))
     };
 }
 
@@ -56,7 +52,7 @@ function build(songs) {
         albums: Object.fromEntries(albums.map(album =>
             [album, selectionMetrics(songs.filter(song => song.album === album))])),
         tracks: Object.fromEntries(songs.map(song =>
-            [song.track, {...core.trackStats(song), tokens: hashOf(core.wordsOf(song.text))}]))
+            [song.track, {...Stats.trackStats(song), tokens: hashOf(Tokenizer.wordsOf(song.text))}]))
     };
 }
 
