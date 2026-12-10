@@ -1,0 +1,2052 @@
+{
+  "all": {
+    "tracks": 46,
+    "total": 37785,
+    "unique": 4981,
+    "uniqueRatio": 0.13182479820034404,
+    "mattr": 0.6801756620495675,
+    "nwi": 7.585826139329452,
+    "repeatInterval": 1191.2783197171077,
+    "hapax": {
+      "count": 2888,
+      "share": 0.579803252358964
+    },
+    "syllables": {
+      "average": 1.2594680428741565,
+      "distribution": {
+        "1": 30234,
+        "2": 5864,
+        "3": 1198,
+        "4": 419,
+        "5": 63,
+        "6": 7
+      }
+    },
+    "characters": {
+      "average": 3.8432446738123596,
+      "distribution": {
+        "1": 2341,
+        "2": 7204,
+        "3": 8174,
+        "4": 9356,
+        "5": 4706,
+        "6": 2639,
+        "7": 1569,
+        "8": 879,
+        "9": 421,
+        "10": 276,
+        "11": 112,
+        "12": 69,
+        "13": 23,
+        "14": 6,
+        "15": 9,
+        "16": 1
+      }
+    },
+    "pos": {
+      "pronoun": 7093,
+      "other": 15950,
+      "verb": 2111,
+      "article": 2120,
+      "auxiliary": 2369,
+      "conjunction": 2249,
+      "preposition": 4203,
+      "determiner": 1200,
+      "interjection": 490
+    },
+    "lexicalDensity": 0.47799391292841076,
+    "pronounFocus": {
+      "i": 3336,
+      "you": 1686,
+      "ratio": 1.9786476868327403
+    },
+    "topWords": [
+      [
+        "i",
+        1391
+      ],
+      [
+        "the",
+        1166
+      ],
+      [
+        "you",
+        1093
+      ]
+    ],
+    "topContentWords": [
+      [
+        "just",
+        319
+      ],
+      [
+        "get",
+        217
+      ],
+      [
+        "know",
+        172
+      ],
+      [
+        "now",
+        168
+      ],
+      [
+        "shit",
+        144
+      ]
+    ],
+    "evolution": {
+      "trend": "increased",
+      "perDecade": 0.03158158237538571,
+      "r": 0.5228055558040536,
+      "periods": [
+        {
+          "year": 1999,
+          "songs": 1,
+          "mattr": 0.6647612156295224
+        },
+        {
+          "year": 2000,
+          "songs": 4,
+          "mattr": 0.6546003605769231
+        },
+        {
+          "year": 2002,
+          "songs": 11,
+          "mattr": 0.652948402948403
+        },
+        {
+          "year": 2004,
+          "songs": 4,
+          "mattr": 0.6803104993597952
+        },
+        {
+          "year": 2005,
+          "songs": 1,
+          "mattr": 0.6674754901960784
+        },
+        {
+          "year": 2009,
+          "songs": 5,
+          "mattr": 0.6649330532948281
+        },
+        {
+          "year": 2010,
+          "songs": 5,
+          "mattr": 0.7156950178915497
+        },
+        {
+          "year": 2011,
+          "songs": 1,
+          "mattr": 0.6851006711409395
+        },
+        {
+          "year": 2013,
+          "songs": 3,
+          "mattr": 0.7133320266562133
+        },
+        {
+          "year": 2018,
+          "songs": 3,
+          "mattr": 0.7201653666146646
+        },
+        {
+          "year": 2020,
+          "songs": 7,
+          "mattr": 0.7052516568153322
+        },
+        {
+          "year": 2024,
+          "songs": 1,
+          "mattr": 0.7490553745928339
+        }
+      ]
+    },
+    "tokens": "e896468ad17bf893",
+    "rhymes": "116c02c2e1a12ae6"
+  },
+  "albums": {
+    "8 Mile (Soundtrack)": {
+      "tracks": 1,
+      "total": 801,
+      "unique": 317,
+      "uniqueRatio": 0.39575530586766544,
+      "mattr": 0.6689886039886039,
+      "nwi": 2.526813880126183,
+      "repeatInterval": 73.3801652892562,
+      "hapax": {
+        "count": 223,
+        "share": 0.7034700315457413
+      },
+      "syllables": {
+        "average": 1.317103620474407,
+        "distribution": {
+          "1": 612,
+          "2": 149,
+          "3": 24,
+          "4": 7,
+          "5": 9
+        }
+      },
+      "characters": {
+        "average": 3.926342072409488,
+        "distribution": {
+          "1": 21,
+          "2": 160,
+          "3": 204,
+          "4": 184,
+          "5": 95,
+          "6": 72,
+          "7": 24,
+          "8": 20,
+          "9": 6,
+          "10": 3,
+          "11": 8,
+          "12": 3,
+          "13": 1
+        }
+      },
+      "pos": {
+        "verb": 36,
+        "conjunction": 40,
+        "pronoun": 137,
+        "auxiliary": 43,
+        "other": 383,
+        "preposition": 74,
+        "interjection": 8,
+        "article": 44,
+        "determiner": 36
+      },
+      "lexicalDensity": 0.5230961298377028,
+      "pronounFocus": {
+        "i": 24,
+        "you": 48,
+        "ratio": 0.5
+      },
+      "topWords": [
+        [
+          "you",
+          34
+        ],
+        [
+          "the",
+          32
+        ],
+        [
+          "to",
+          20
+        ]
+      ],
+      "topContentWords": [
+        [
+          "better",
+          16
+        ],
+        [
+          "go",
+          11
+        ],
+        [
+          "one",
+          10
+        ],
+        [
+          "only",
+          10
+        ],
+        [
+          "shot",
+          9
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2002,
+            "songs": 1,
+            "mattr": 0.6689886039886039
+          }
+        ]
+      },
+      "tokens": "38cfc32cbc7da81c",
+      "rhymes": "c7cdd1e74747b2d9"
+    },
+    "Curtain Call: The Hits": {
+      "tracks": 1,
+      "total": 915,
+      "unique": 309,
+      "uniqueRatio": 0.3377049180327869,
+      "mattr": 0.6674754901960784,
+      "nwi": 2.9611650485436893,
+      "repeatInterval": 95.61551155115511,
+      "hapax": {
+        "count": 190,
+        "share": 0.6148867313915858
+      },
+      "syllables": {
+        "average": 1.2065573770491804,
+        "distribution": {
+          "1": 741,
+          "2": 161,
+          "3": 11,
+          "4": 2
+        }
+      },
+      "characters": {
+        "average": 3.841530054644809,
+        "distribution": {
+          "1": 46,
+          "2": 149,
+          "3": 191,
+          "4": 265,
+          "5": 138,
+          "6": 62,
+          "7": 44,
+          "8": 14,
+          "9": 4,
+          "10": 2
+        }
+      },
+      "pos": {
+        "interjection": 4,
+        "pronoun": 187,
+        "other": 370,
+        "preposition": 83,
+        "auxiliary": 54,
+        "conjunction": 60,
+        "verb": 78,
+        "article": 36,
+        "determiner": 43
+      },
+      "lexicalDensity": 0.4896174863387978,
+      "pronounFocus": {
+        "i": 68,
+        "you": 56,
+        "ratio": 1.2142857142857142
+      },
+      "topWords": [
+        [
+          "you",
+          46
+        ],
+        [
+          "and",
+          34
+        ],
+        [
+          "i",
+          31
+        ]
+      ],
+      "topContentWords": [
+        [
+          "just",
+          23
+        ],
+        [
+          "baby",
+          12
+        ],
+        [
+          "feel",
+          12
+        ],
+        [
+          "daddy",
+          11
+        ],
+        [
+          "know",
+          9
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2005,
+            "songs": 1,
+            "mattr": 0.6674754901960784
+          }
+        ]
+      },
+      "tokens": "56635effb5966e51",
+      "rhymes": "5d2767fce193f732"
+    },
+    "Encore": {
+      "tracks": 4,
+      "total": 3223,
+      "unique": 809,
+      "uniqueRatio": 0.25100837728824077,
+      "mattr": 0.6803104993597952,
+      "nwi": 3.983930778739184,
+      "repeatInterval": 192.12800331400166,
+      "hapax": {
+        "count": 472,
+        "share": 0.5834363411619283
+      },
+      "syllables": {
+        "average": 1.26497052435619,
+        "distribution": {
+          "1": 2556,
+          "2": 524,
+          "3": 102,
+          "4": 38,
+          "5": 3
+        }
+      },
+      "characters": {
+        "average": 3.8510704312752093,
+        "distribution": {
+          "1": 174,
+          "2": 647,
+          "3": 687,
+          "4": 775,
+          "5": 417,
+          "6": 244,
+          "7": 138,
+          "8": 50,
+          "9": 55,
+          "10": 25,
+          "11": 9,
+          "12": 2
+        }
+      },
+      "pos": {
+        "interjection": 45,
+        "pronoun": 606,
+        "verb": 175,
+        "other": 1383,
+        "auxiliary": 214,
+        "preposition": 372,
+        "conjunction": 172,
+        "determiner": 103,
+        "article": 153
+      },
+      "lexicalDensity": 0.4834005584858827,
+      "pronounFocus": {
+        "i": 219,
+        "you": 172,
+        "ratio": 1.2732558139534884
+      },
+      "topWords": [
+        [
+          "you",
+          105
+        ],
+        [
+          "i",
+          88
+        ],
+        [
+          "to",
+          82
+        ]
+      ],
+      "topContentWords": [
+        [
+          "just",
+          54
+        ],
+        [
+          "now",
+          31
+        ],
+        [
+          "know",
+          22
+        ],
+        [
+          "see",
+          21
+        ],
+        [
+          "mean",
+          19
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2004,
+            "songs": 4,
+            "mattr": 0.6803104993597952
+          }
+        ]
+      },
+      "tokens": "a3b7a3772f9b6e85",
+      "rhymes": "6eee238eccbd1522"
+    },
+    "Kamikaze": {
+      "tracks": 2,
+      "total": 2306,
+      "unique": 828,
+      "uniqueRatio": 0.3590633130962706,
+      "mattr": 0.7116447666515632,
+      "nwi": 2.785024154589372,
+      "repeatInterval": 159.74018944519622,
+      "hapax": {
+        "count": 617,
+        "share": 0.7451690821256038
+      },
+      "syllables": {
+        "average": 1.2758022549869905,
+        "distribution": {
+          "1": 1803,
+          "2": 396,
+          "3": 82,
+          "4": 24,
+          "5": 1
+        }
+      },
+      "characters": {
+        "average": 3.866001734605377,
+        "distribution": {
+          "1": 149,
+          "2": 445,
+          "3": 484,
+          "4": 556,
+          "5": 289,
+          "6": 173,
+          "7": 85,
+          "8": 63,
+          "9": 23,
+          "10": 26,
+          "11": 8,
+          "12": 3,
+          "13": 1,
+          "14": 1
+        }
+      },
+      "pos": {
+        "pronoun": 414,
+        "verb": 137,
+        "article": 146,
+        "other": 953,
+        "preposition": 264,
+        "conjunction": 168,
+        "auxiliary": 158,
+        "determiner": 55,
+        "interjection": 11
+      },
+      "lexicalDensity": 0.47267996530789247,
+      "pronounFocus": {
+        "i": 214,
+        "you": 79,
+        "ratio": 2.7088607594936707
+      },
+      "topWords": [
+        [
+          "i",
+          90
+        ],
+        [
+          "the",
+          82
+        ],
+        [
+          "to",
+          70
+        ]
+      ],
+      "topContentWords": [
+        [
+          "get",
+          34
+        ],
+        [
+          "just",
+          16
+        ],
+        [
+          "shit",
+          11
+        ],
+        [
+          "know",
+          11
+        ],
+        [
+          "ever",
+          10
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2018,
+            "songs": 2,
+            "mattr": 0.7116447666515632
+          }
+        ]
+      },
+      "tokens": "9a2b5279739692ec",
+      "rhymes": "8f7a8086149ccb24"
+    },
+    "Music To Be Murdered By": {
+      "tracks": 2,
+      "total": 1594,
+      "unique": 595,
+      "uniqueRatio": 0.37327478042659973,
+      "mattr": 0.6990167224080268,
+      "nwi": 2.6789915966386553,
+      "repeatInterval": 124.61961961961961,
+      "hapax": {
+        "count": 417,
+        "share": 0.7008403361344537
+      },
+      "syllables": {
+        "average": 1.3212045169385194,
+        "distribution": {
+          "1": 1228,
+          "2": 261,
+          "3": 71,
+          "4": 27,
+          "5": 7
+        }
+      },
+      "characters": {
+        "average": 3.9090338770388957,
+        "distribution": {
+          "1": 120,
+          "2": 300,
+          "3": 349,
+          "4": 331,
+          "5": 201,
+          "6": 113,
+          "7": 85,
+          "8": 47,
+          "9": 16,
+          "10": 18,
+          "11": 6,
+          "12": 8
+        }
+      },
+      "pos": {
+        "pronoun": 304,
+        "auxiliary": 79,
+        "preposition": 209,
+        "other": 651,
+        "determiner": 40,
+        "conjunction": 99,
+        "verb": 69,
+        "article": 129,
+        "interjection": 14
+      },
+      "lexicalDensity": 0.451693851944793,
+      "pronounFocus": {
+        "i": 154,
+        "you": 76,
+        "ratio": 2.026315789473684
+      },
+      "topWords": [
+        [
+          "the",
+          71
+        ],
+        [
+          "you",
+          62
+        ],
+        [
+          "i",
+          56
+        ]
+      ],
+      "topContentWords": [
+        [
+          "monster",
+          11
+        ],
+        [
+          "just",
+          10
+        ],
+        [
+          "bitch",
+          9
+        ],
+        [
+          "got",
+          7
+        ],
+        [
+          "get",
+          7
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2020,
+            "songs": 2,
+            "mattr": 0.6990167224080268
+          }
+        ]
+      },
+      "tokens": "58c0487132ed694c",
+      "rhymes": "1ea996c4618c4a34"
+    },
+    "Music To Be Murdered By - Side B (Deluxe Edition)": {
+      "tracks": 5,
+      "total": 4088,
+      "unique": 1232,
+      "uniqueRatio": 0.3013698630136986,
+      "mattr": 0.7094434695412385,
+      "nwi": 3.3181818181818183,
+      "repeatInterval": 229.7643557422969,
+      "hapax": {
+        "count": 875,
+        "share": 0.7102272727272727
+      },
+      "syllables": {
+        "average": 1.2473091976516635,
+        "distribution": {
+          "1": 3320,
+          "2": 590,
+          "3": 127,
+          "4": 42,
+          "5": 4,
+          "6": 5
+        }
+      },
+      "characters": {
+        "average": 3.779843444227006,
+        "distribution": {
+          "1": 298,
+          "2": 817,
+          "3": 854,
+          "4": 1010,
+          "5": 494,
+          "6": 269,
+          "7": 162,
+          "8": 83,
+          "9": 41,
+          "10": 29,
+          "11": 14,
+          "12": 9,
+          "13": 2,
+          "14": 1,
+          "15": 5
+        }
+      },
+      "pos": {
+        "pronoun": 693,
+        "other": 1711,
+        "auxiliary": 220,
+        "verb": 196,
+        "conjunction": 248,
+        "preposition": 499,
+        "article": 250,
+        "interjection": 115,
+        "determiner": 156
+      },
+      "lexicalDensity": 0.46648727984344424,
+      "pronounFocus": {
+        "i": 407,
+        "you": 84,
+        "ratio": 4.845238095238095
+      },
+      "topWords": [
+        [
+          "i",
+          177
+        ],
+        [
+          "the",
+          130
+        ],
+        [
+          "a",
+          112
+        ]
+      ],
+      "topContentWords": [
+        [
+          "now",
+          29
+        ],
+        [
+          "go",
+          23
+        ],
+        [
+          "get",
+          22
+        ],
+        [
+          "got",
+          21
+        ],
+        [
+          "time",
+          19
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2020,
+            "songs": 5,
+            "mattr": 0.7094434695412385
+          }
+        ]
+      },
+      "tokens": "a1b150b911b088a3",
+      "rhymes": "81e718633cf04943"
+    },
+    "Recovery": {
+      "tracks": 6,
+      "total": 4427,
+      "unique": 1187,
+      "uniqueRatio": 0.2681274000451773,
+      "mattr": 0.710529112754159,
+      "nwi": 3.729570345408593,
+      "repeatInterval": 269.54783950617286,
+      "hapax": {
+        "count": 747,
+        "share": 0.6293176074136478
+      },
+      "syllables": {
+        "average": 1.2297266772080415,
+        "distribution": {
+          "1": 3669,
+          "2": 580,
+          "3": 108,
+          "4": 61,
+          "5": 7,
+          "6": 2
+        }
+      },
+      "characters": {
+        "average": 3.8116105714931106,
+        "distribution": {
+          "1": 269,
+          "2": 838,
+          "3": 986,
+          "4": 1157,
+          "5": 533,
+          "6": 261,
+          "7": 176,
+          "8": 85,
+          "9": 47,
+          "10": 63,
+          "11": 3,
+          "12": 6,
+          "13": 1,
+          "14": 1,
+          "15": 1
+        }
+      },
+      "pos": {
+        "pronoun": 873,
+        "other": 1866,
+        "verb": 269,
+        "article": 257,
+        "auxiliary": 251,
+        "conjunction": 238,
+        "preposition": 465,
+        "determiner": 161,
+        "interjection": 47
+      },
+      "lexicalDensity": 0.48226790151344023,
+      "pronounFocus": {
+        "i": 380,
+        "you": 237,
+        "ratio": 1.6033755274261603
+      },
+      "topWords": [
+        [
+          "i",
+          165
+        ],
+        [
+          "the",
+          156
+        ],
+        [
+          "you",
+          155
+        ]
+      ],
+      "topContentWords": [
+        [
+          "man",
+          48
+        ],
+        [
+          "cinderella",
+          39
+        ],
+        [
+          "fuck",
+          30
+        ],
+        [
+          "know",
+          25
+        ],
+        [
+          "back",
+          24
+        ]
+      ],
+      "evolution": {
+        "trend": "decreased",
+        "perDecade": -0.31747811958793926,
+        "r": -0.35323582929040276,
+        "periods": [
+          {
+            "year": 2010,
+            "songs": 5,
+            "mattr": 0.7156950178915497
+          },
+          {
+            "year": 2011,
+            "songs": 1,
+            "mattr": 0.6851006711409395
+          }
+        ]
+      },
+      "tokens": "50a1ea8acaf13769",
+      "rhymes": "701cde9107727869"
+    },
+    "Relapse": {
+      "tracks": 5,
+      "total": 3908,
+      "unique": 984,
+      "uniqueRatio": 0.2517911975435005,
+      "mattr": 0.6649330532948281,
+      "nwi": 3.9715447154471546,
+      "repeatInterval": 215.60567715458276,
+      "hapax": {
+        "count": 588,
+        "share": 0.5975609756097561
+      },
+      "syllables": {
+        "average": 1.2479529170931423,
+        "distribution": {
+          "1": 3130,
+          "2": 625,
+          "3": 118,
+          "4": 32,
+          "5": 3
+        }
+      },
+      "characters": {
+        "average": 3.786847492323439,
+        "distribution": {
+          "1": 260,
+          "2": 743,
+          "3": 875,
+          "4": 950,
+          "5": 478,
+          "6": 296,
+          "7": 152,
+          "8": 64,
+          "9": 50,
+          "10": 24,
+          "11": 4,
+          "12": 7,
+          "13": 3,
+          "14": 1,
+          "15": 1
+        }
+      },
+      "pos": {
+        "pronoun": 830,
+        "auxiliary": 259,
+        "other": 1575,
+        "preposition": 390,
+        "article": 207,
+        "interjection": 52,
+        "verb": 222,
+        "determiner": 110,
+        "conjunction": 263
+      },
+      "lexicalDensity": 0.4598259979529171,
+      "pronounFocus": {
+        "i": 396,
+        "you": 197,
+        "ratio": 2.010152284263959
+      },
+      "topWords": [
+        [
+          "i",
+          183
+        ],
+        [
+          "the",
+          128
+        ],
+        [
+          "and",
+          120
+        ]
+      ],
+      "topContentWords": [
+        [
+          "just",
+          40
+        ],
+        [
+          "mom",
+          31
+        ],
+        [
+          "know",
+          28
+        ],
+        [
+          "darling",
+          23
+        ],
+        [
+          "one",
+          21
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2009,
+            "songs": 5,
+            "mattr": 0.6649330532948281
+          }
+        ]
+      },
+      "tokens": "6679713ce97d667e",
+      "rhymes": "307a062ad399ec2a"
+    },
+    "Single": {
+      "tracks": 2,
+      "total": 1404,
+      "unique": 581,
+      "uniqueRatio": 0.41381766381766383,
+      "mattr": 0.7433180076628352,
+      "nwi": 2.4165232358003443,
+      "repeatInterval": 137.59902794653706,
+      "hapax": {
+        "count": 399,
+        "share": 0.6867469879518072
+      },
+      "syllables": {
+        "average": 1.2478632478632479,
+        "distribution": {
+          "1": 1116,
+          "2": 242,
+          "3": 33,
+          "4": 12,
+          "5": 1
+        }
+      },
+      "characters": {
+        "average": 3.863960113960114,
+        "distribution": {
+          "1": 82,
+          "2": 237,
+          "3": 326,
+          "4": 352,
+          "5": 184,
+          "6": 114,
+          "7": 51,
+          "8": 30,
+          "9": 11,
+          "10": 9,
+          "11": 4,
+          "12": 3,
+          "13": 1
+        }
+      },
+      "pos": {
+        "interjection": 30,
+        "article": 89,
+        "other": 619,
+        "preposition": 173,
+        "verb": 72,
+        "pronoun": 257,
+        "auxiliary": 68,
+        "determiner": 34,
+        "conjunction": 62
+      },
+      "lexicalDensity": 0.49216524216524216,
+      "pronounFocus": {
+        "i": 95,
+        "you": 95,
+        "ratio": 1
+      },
+      "topWords": [
+        [
+          "you",
+          58
+        ],
+        [
+          "a",
+          45
+        ],
+        [
+          "the",
+          43
+        ]
+      ],
+      "topContentWords": [
+        [
+          "fuckin",
+          9
+        ],
+        [
+          "got",
+          9
+        ],
+        [
+          "go",
+          8
+        ],
+        [
+          "bitch",
+          8
+        ],
+        [
+          "fuck",
+          7
+        ]
+      ],
+      "evolution": {
+        "trend": "stable",
+        "perDecade": -0.005449051244053408,
+        "r": -1,
+        "periods": [
+          {
+            "year": 2018,
+            "songs": 1,
+            "mattr": 0.7523248053392659
+          },
+          {
+            "year": 2024,
+            "songs": 1,
+            "mattr": 0.7490553745928339
+          }
+        ]
+      },
+      "tokens": "b15769cb348b362c",
+      "rhymes": "c93fce9200f71b5f"
+    },
+    "The Eminem Show": {
+      "tracks": 10,
+      "total": 8252,
+      "unique": 1676,
+      "uniqueRatio": 0.20310227823557925,
+      "mattr": 0.6515957316325278,
+      "nwi": 4.923627684964201,
+      "repeatInterval": 350.7443734793187,
+      "hapax": {
+        "count": 1034,
+        "share": 0.616945107398568
+      },
+      "syllables": {
+        "average": 1.2762966553562773,
+        "distribution": {
+          "1": 6521,
+          "2": 1320,
+          "3": 290,
+          "4": 104,
+          "5": 17
+        }
+      },
+      "characters": {
+        "average": 3.911051866214251,
+        "distribution": {
+          "1": 436,
+          "2": 1552,
+          "3": 1715,
+          "4": 2156,
+          "5": 1034,
+          "6": 533,
+          "7": 384,
+          "8": 257,
+          "9": 94,
+          "10": 33,
+          "11": 31,
+          "12": 16,
+          "13": 10,
+          "14": 1
+        }
+      },
+      "pos": {
+        "other": 3535,
+        "pronoun": 1498,
+        "auxiliary": 575,
+        "determiner": 269,
+        "preposition": 943,
+        "verb": 495,
+        "interjection": 78,
+        "conjunction": 471,
+        "article": 388
+      },
+      "lexicalDensity": 0.4883664566165778,
+      "pronounFocus": {
+        "i": 700,
+        "you": 368,
+        "ratio": 1.9021739130434783
+      },
+      "topWords": [
+        [
+          "i",
+          279
+        ],
+        [
+          "the",
+          228
+        ],
+        [
+          "you",
+          224
+        ]
+      ],
+      "topContentWords": [
+        [
+          "just",
+          72
+        ],
+        [
+          "superman",
+          68
+        ],
+        [
+          "get",
+          62
+        ],
+        [
+          "never",
+          50
+        ],
+        [
+          "shit",
+          47
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2002,
+            "songs": 10,
+            "mattr": 0.6515957316325278
+          }
+        ]
+      },
+      "tokens": "4adbc531f5a77f7b",
+      "rhymes": "fa929dbb7a0a43fc"
+    },
+    "The Marshall Mathers LP": {
+      "tracks": 4,
+      "total": 3427,
+      "unique": 889,
+      "uniqueRatio": 0.25941056317478844,
+      "mattr": 0.6546003605769231,
+      "nwi": 3.8548931383577054,
+      "repeatInterval": 189.71315996847912,
+      "hapax": {
+        "count": 561,
+        "share": 0.6310461192350956
+      },
+      "syllables": {
+        "average": 1.2238109133352786,
+        "distribution": {
+          "1": 2823,
+          "2": 477,
+          "3": 93,
+          "4": 32,
+          "5": 2
+        }
+      },
+      "characters": {
+        "average": 3.770936679311351,
+        "distribution": {
+          "1": 257,
+          "2": 640,
+          "3": 729,
+          "4": 849,
+          "5": 453,
+          "6": 229,
+          "7": 117,
+          "8": 86,
+          "9": 34,
+          "10": 19,
+          "11": 8,
+          "12": 5,
+          "13": 1
+        }
+      },
+      "pos": {
+        "auxiliary": 222,
+        "pronoun": 687,
+        "other": 1420,
+        "article": 208,
+        "preposition": 348,
+        "determiner": 108,
+        "conjunction": 229,
+        "interjection": 21,
+        "verb": 184
+      },
+      "lexicalDensity": 0.4680478552669974,
+      "pronounFocus": {
+        "i": 320,
+        "you": 176,
+        "ratio": 1.8181818181818181
+      },
+      "topWords": [
+        [
+          "i",
+          151
+        ],
+        [
+          "you",
+          129
+        ],
+        [
+          "a",
+          104
+        ]
+      ],
+      "topContentWords": [
+        [
+          "just",
+          45
+        ],
+        [
+          "slim",
+          39
+        ],
+        [
+          "shady",
+          32
+        ],
+        [
+          "please",
+          31
+        ],
+        [
+          "stand",
+          29
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2000,
+            "songs": 4,
+            "mattr": 0.6546003605769231
+          }
+        ]
+      },
+      "tokens": "1d505ea2d84f8470",
+      "rhymes": "7373da7ace79baac"
+    },
+    "The Marshall Mathers LP 2": {
+      "tracks": 3,
+      "total": 2650,
+      "unique": 891,
+      "uniqueRatio": 0.33622641509433965,
+      "mattr": 0.7133320266562133,
+      "nwi": 2.974186307519641,
+      "repeatInterval": 184.45707788516202,
+      "hapax": {
+        "count": 620,
+        "share": 0.6958473625140292
+      },
+      "syllables": {
+        "average": 1.3109433962264152,
+        "distribution": {
+          "1": 2041,
+          "2": 445,
+          "3": 121,
+          "4": 35,
+          "5": 8
+        }
+      },
+      "characters": {
+        "average": 3.9411320754716983,
+        "distribution": {
+          "1": 186,
+          "2": 468,
+          "3": 631,
+          "4": 539,
+          "5": 312,
+          "6": 229,
+          "7": 129,
+          "8": 71,
+          "9": 34,
+          "10": 23,
+          "11": 15,
+          "12": 7,
+          "13": 3,
+          "14": 1,
+          "15": 2
+        }
+      },
+      "pos": {
+        "verb": 153,
+        "pronoun": 441,
+        "auxiliary": 143,
+        "other": 1125,
+        "preposition": 318,
+        "conjunction": 172,
+        "determiner": 75,
+        "article": 182,
+        "interjection": 41
+      },
+      "lexicalDensity": 0.48226415094339625,
+      "pronounFocus": {
+        "i": 248,
+        "you": 85,
+        "ratio": 2.9176470588235293
+      },
+      "topWords": [
+        [
+          "the",
+          100
+        ],
+        [
+          "i",
+          99
+        ],
+        [
+          "a",
+          77
+        ]
+      ],
+      "topContentWords": [
+        [
+          "get",
+          21
+        ],
+        [
+          "think",
+          20
+        ],
+        [
+          "that's",
+          15
+        ],
+        [
+          "back",
+          14
+        ],
+        [
+          "rap",
+          13
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 2013,
+            "songs": 3,
+            "mattr": 0.7133320266562133
+          }
+        ]
+      },
+      "tokens": "2370a7fb91c9db09",
+      "rhymes": "8e695a7e6dc9c5e7"
+    },
+    "The Slim Shady LP": {
+      "tracks": 1,
+      "total": 790,
+      "unique": 320,
+      "uniqueRatio": 0.4050632911392405,
+      "mattr": 0.6647612156295224,
+      "nwi": 2.46875,
+      "repeatInterval": 69.40851063829787,
+      "hapax": {
+        "count": 240,
+        "share": 0.75
+      },
+      "syllables": {
+        "average": 1.1810126582278482,
+        "distribution": {
+          "1": 674,
+          "2": 94,
+          "3": 18,
+          "4": 3,
+          "5": 1
+        }
+      },
+      "characters": {
+        "average": 3.5544303797468353,
+        "distribution": {
+          "1": 43,
+          "2": 208,
+          "3": 143,
+          "4": 232,
+          "5": 78,
+          "6": 44,
+          "7": 22,
+          "8": 9,
+          "9": 6,
+          "10": 2,
+          "11": 2,
+          "16": 1
+        }
+      },
+      "pos": {
+        "other": 359,
+        "pronoun": 166,
+        "auxiliary": 83,
+        "interjection": 24,
+        "article": 31,
+        "preposition": 65,
+        "verb": 25,
+        "determiner": 10,
+        "conjunction": 27
+      },
+      "lexicalDensity": 0.4860759493670886,
+      "pronounFocus": {
+        "i": 111,
+        "you": 13,
+        "ratio": 8.538461538461538
+      },
+      "topWords": [
+        [
+          "my",
+          64
+        ],
+        [
+          "name",
+          49
+        ],
+        [
+          "is",
+          49
+        ]
+      ],
+      "topContentWords": [
+        [
+          "name",
+          49
+        ],
+        [
+          "shady",
+          18
+        ],
+        [
+          "hi",
+          17
+        ],
+        [
+          "slim",
+          17
+        ],
+        [
+          "chka",
+          16
+        ]
+      ],
+      "evolution": {
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
+        "periods": [
+          {
+            "year": 1999,
+            "songs": 1,
+            "mattr": 0.6647612156295224
+          }
+        ]
+      },
+      "tokens": "40498a2a63f572a9",
+      "rhymes": "60bd7f178e6090da"
+    }
+  },
+  "tracks": {
+    "Space Bound": {
+      "track": "Space Bound",
+      "album": "Recovery",
+      "year": 2011,
+      "total": 695,
+      "unique": 279,
+      "ratio": 0.4014388489208633,
+      "mattr": 0.6851006711409395,
+      "tokens": "32977a69cfdaafc5"
+    },
+    "Cleanin' Out My Closet": {
+      "track": "Cleanin' Out My Closet",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 779,
+      "unique": 298,
+      "ratio": 0.38254172015404364,
+      "mattr": 0.6523823529411764,
+      "tokens": "3eedd19b99511e42"
+    },
+    "Not Afraid": {
+      "track": "Not Afraid",
+      "album": "Recovery",
+      "year": 2010,
+      "total": 761,
+      "unique": 307,
+      "ratio": 0.40341655716162944,
+      "mattr": 0.72809667673716,
+      "tokens": "bd9ea2ea53228d74"
+    },
+    "Venom": {
+      "track": "Venom",
+      "album": "Kamikaze",
+      "year": 2018,
+      "total": 865,
+      "unique": 350,
+      "ratio": 0.4046242774566474,
+      "mattr": 0.6988120104438643,
+      "tokens": "ea31f2ec2ef614e8"
+    },
+    "When I'm Gone": {
+      "track": "When I'm Gone",
+      "album": "Curtain Call: The Hits",
+      "year": 2005,
+      "total": 915,
+      "unique": 309,
+      "ratio": 0.3377049180327869,
+      "mattr": 0.6674754901960784,
+      "tokens": "56635effb5966e51"
+    },
+    "My Name Is": {
+      "track": "My Name Is",
+      "album": "The Slim Shady LP",
+      "year": 1999,
+      "total": 790,
+      "unique": 320,
+      "ratio": 0.4050632911392405,
+      "mattr": 0.6647612156295224,
+      "tokens": "40498a2a63f572a9"
+    },
+    "Insane": {
+      "track": "Insane",
+      "album": "Relapse",
+      "year": 2009,
+      "total": 675,
+      "unique": 250,
+      "ratio": 0.37037037037037035,
+      "mattr": 0.6496006944444445,
+      "tokens": "8fe0b2b369b0f428"
+    },
+    "Doomsday Pt. 2": {
+      "track": "Doomsday Pt. 2",
+      "album": "Single",
+      "year": 2024,
+      "total": 406,
+      "unique": 230,
+      "ratio": 0.5665024630541872,
+      "mattr": 0.7490553745928339,
+      "tokens": "6b38c3f77bd5a8cc"
+    },
+    "Mockingbird": {
+      "track": "Mockingbird",
+      "album": "Encore",
+      "year": 2004,
+      "total": 905,
+      "unique": 328,
+      "ratio": 0.3624309392265193,
+      "mattr": 0.6895657568238214,
+      "tokens": "de0acca0197ca255"
+    },
+    "Love The Way You Lie (feat. Rihanna)": {
+      "track": "Love The Way You Lie (feat. Rihanna)",
+      "album": "Recovery",
+      "year": 2010,
+      "total": 535,
+      "unique": 261,
+      "ratio": 0.48785046728971965,
+      "mattr": 0.7053669724770643,
+      "tokens": "1ba743b094dac81a"
+    },
+    "Lose Yourself": {
+      "track": "Lose Yourself",
+      "album": "8 Mile (Soundtrack)",
+      "year": 2002,
+      "total": 801,
+      "unique": 317,
+      "ratio": 0.39575530586766544,
+      "mattr": 0.6689886039886039,
+      "tokens": "38cfc32cbc7da81c"
+    },
+    "The Real Slim Shady": {
+      "track": "The Real Slim Shady",
+      "album": "The Marshall Mathers LP",
+      "year": 2000,
+      "total": 1019,
+      "unique": 350,
+      "ratio": 0.3434739941118744,
+      "mattr": 0.6409673913043479,
+      "tokens": "ccab5dbc82d1f10a"
+    },
+    "Stan": {
+      "track": "Stan",
+      "album": "The Marshall Mathers LP",
+      "year": 2000,
+      "total": 1067,
+      "unique": 383,
+      "ratio": 0.358950328022493,
+      "mattr": 0.7041838842975207,
+      "tokens": "36682a0701dd2f46"
+    },
+    "Till I Collapse": {
+      "track": "Till I Collapse",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 957,
+      "unique": 297,
+      "ratio": 0.3103448275862069,
+      "mattr": 0.6102797202797202,
+      "tokens": "7f79de9db20dc9ed"
+    },
+    "Rap God": {
+      "track": "Rap God",
+      "album": "The Marshall Mathers LP 2",
+      "year": 2013,
+      "total": 1555,
+      "unique": 612,
+      "ratio": 0.3935691318327974,
+      "mattr": 0.7282760989010988,
+      "tokens": "56f46a1a510ce018"
+    },
+    "Sing for the Moment": {
+      "track": "Sing for the Moment",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 854,
+      "unique": 354,
+      "ratio": 0.41451990632318503,
+      "mattr": 0.6993774834437086,
+      "tokens": "becedc73a4ede117"
+    },
+    "Killshot": {
+      "track": "Killshot",
+      "album": "Single",
+      "year": 2018,
+      "total": 998,
+      "unique": 447,
+      "ratio": 0.44789579158316634,
+      "mattr": 0.7523248053392659,
+      "tokens": "27f2d55eac3e9775"
+    },
+    "Black Magic": {
+      "track": "Black Magic",
+      "album": "Music To Be Murdered By - Side B (Deluxe Edition)",
+      "year": 2020,
+      "total": 453,
+      "unique": 232,
+      "ratio": 0.5121412803532008,
+      "mattr": 0.6994067796610168,
+      "tokens": "ed3eb0ca5e7c58f7"
+    },
+    "Killer": {
+      "track": "Killer",
+      "album": "Music To Be Murdered By - Side B (Deluxe Edition)",
+      "year": 2020,
+      "total": 640,
+      "unique": 258,
+      "ratio": 0.403125,
+      "mattr": 0.6968022181146025,
+      "tokens": "e71f10cc35cf39c8"
+    },
+    "The Ringer": {
+      "track": "The Ringer",
+      "album": "Kamikaze",
+      "year": 2018,
+      "total": 1441,
+      "unique": 596,
+      "ratio": 0.41360166551006244,
+      "mattr": 0.7251043219076005,
+      "tokens": "9aa78abc44dbc05a"
+    },
+    "Crack A Bottle (feat. Dr. Dre & 50 Cent)": {
+      "track": "Crack A Bottle (feat. Dr. Dre & 50 Cent)",
+      "album": "Relapse",
+      "year": 2009,
+      "total": 382,
+      "unique": 186,
+      "ratio": 0.4869109947643979,
+      "mattr": 0.7441696113074205,
+      "tokens": "d5031c641f2efa1e"
+    },
+    "Without Me": {
+      "track": "Without Me",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 724,
+      "unique": 297,
+      "ratio": 0.4102209944751381,
+      "mattr": 0.687872,
+      "tokens": "db312f615ea3603b"
+    },
+    "Won't Back Down (feat. P!nk)": {
+      "track": "Won't Back Down (feat. P!nk)",
+      "album": "Recovery",
+      "year": 2010,
+      "total": 716,
+      "unique": 393,
+      "ratio": 0.5488826815642458,
+      "mattr": 0.7781361426256077,
+      "tokens": "17e1081ea8baef43"
+    },
+    "Alfred's Theme": {
+      "track": "Alfred's Theme",
+      "album": "Music To Be Murdered By - Side B (Deluxe Edition)",
+      "year": 2020,
+      "total": 1334,
+      "unique": 589,
+      "ratio": 0.44152923538230887,
+      "mattr": 0.734412955465587,
+      "tokens": "db174c5f43280f6e"
+    },
+    "Never Love Again": {
+      "track": "Never Love Again",
+      "album": "Music To Be Murdered By",
+      "year": 2020,
+      "total": 634,
+      "unique": 265,
+      "ratio": 0.41798107255520506,
+      "mattr": 0.6967102803738318,
+      "tokens": "afcbb4ce6c30343f"
+    },
+    "My Mom": {
+      "track": "My Mom",
+      "album": "Relapse",
+      "year": 2009,
+      "total": 872,
+      "unique": 325,
+      "ratio": 0.37270642201834864,
+      "mattr": 0.6403622250970246,
+      "tokens": "03ecb7b05e0e02a5"
+    },
+    "Godzilla": {
+      "track": "Godzilla",
+      "album": "Music To Be Murdered By",
+      "year": 2020,
+      "total": 960,
+      "unique": 421,
+      "ratio": 0.43854166666666666,
+      "mattr": 0.6945876887340302,
+      "tokens": "e52f5f2dcfbab2e1"
+    },
+    "Legacy": {
+      "track": "Legacy",
+      "album": "The Marshall Mathers LP 2",
+      "year": 2013,
+      "total": 424,
+      "unique": 221,
+      "ratio": 0.5212264150943396,
+      "mattr": 0.7376,
+      "tokens": "c87e90ed72b741c0"
+    },
+    "Soldier": {
+      "track": "Soldier",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 702,
+      "unique": 264,
+      "ratio": 0.37606837606837606,
+      "mattr": 0.6544610281923715,
+      "tokens": "279cc4948274dbd4"
+    },
+    "White America": {
+      "track": "White America",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 929,
+      "unique": 362,
+      "ratio": 0.38966630785791173,
+      "mattr": 0.6719879518072289,
+      "tokens": "8ce3747c651df86a"
+    },
+    "Business": {
+      "track": "Business",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 768,
+      "unique": 312,
+      "ratio": 0.40625,
+      "mattr": 0.6772047832585949,
+      "tokens": "7ba77483d6336fe6"
+    },
+    "Hailie's Song": {
+      "track": "Hailie's Song",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 618,
+      "unique": 279,
+      "ratio": 0.45145631067961167,
+      "mattr": 0.7177071290944123,
+      "tokens": "52205e7da93e34f7"
+    },
+    "Cold Wind Blows": {
+      "track": "Cold Wind Blows",
+      "album": "Recovery",
+      "year": 2010,
+      "total": 930,
+      "unique": 353,
+      "ratio": 0.3795698924731183,
+      "mattr": 0.6837424789410349,
+      "tokens": "811fa4fee2385672"
+    },
+    "Cinderella Man": {
+      "track": "Cinderella Man",
+      "album": "Recovery",
+      "year": 2010,
+      "total": 790,
+      "unique": 334,
+      "ratio": 0.42278481012658226,
+      "mattr": 0.6889001447178004,
+      "tokens": "bb0c6d50aa3dd8e0"
+    },
+    "Square Dance": {
+      "track": "Square Dance",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 830,
+      "unique": 325,
+      "ratio": 0.39156626506024095,
+      "mattr": 0.6928043775649795,
+      "tokens": "e6459590f93afc7a"
+    },
+    "Big Weenie": {
+      "track": "Big Weenie",
+      "album": "Encore",
+      "year": 2004,
+      "total": 921,
+      "unique": 274,
+      "ratio": 0.2975027144408252,
+      "mattr": 0.6622384428223844,
+      "tokens": "0b579001b84508b8"
+    },
+    "Under The Influence (feat. D12)": {
+      "track": "Under The Influence (feat. D12)",
+      "album": "The Marshall Mathers LP",
+      "year": 2000,
+      "total": 298,
+      "unique": 128,
+      "ratio": 0.42953020134228187,
+      "mattr": 0.5592462311557789,
+      "tokens": "8c298b7981429fc1"
+    },
+    "Higher": {
+      "track": "Higher",
+      "album": "Music To Be Murdered By - Side B (Deluxe Edition)",
+      "year": 2020,
+      "total": 864,
+      "unique": 323,
+      "ratio": 0.3738425925925926,
+      "mattr": 0.6896470588235295,
+      "tokens": "68dc5d4fa9d1bf2b"
+    },
+    "Criminal": {
+      "track": "Criminal",
+      "album": "The Marshall Mathers LP",
+      "year": 2000,
+      "total": 1043,
+      "unique": 375,
+      "ratio": 0.3595397890699904,
+      "mattr": 0.6500529661016949,
+      "tokens": "e9d4e0c50a1d831f"
+    },
+    "Discombobulated": {
+      "track": "Discombobulated",
+      "album": "Music To Be Murdered By - Side B (Deluxe Edition)",
+      "year": 2020,
+      "total": 797,
+      "unique": 339,
+      "ratio": 0.42534504391468003,
+      "mattr": 0.719971346704871,
+      "tokens": "d4a29a6bd9dc808f"
+    },
+    "Deja Vu": {
+      "track": "Deja Vu",
+      "album": "Relapse",
+      "year": 2009,
+      "total": 911,
+      "unique": 383,
+      "ratio": 0.42041712403951703,
+      "mattr": 0.7242118226600985,
+      "tokens": "ce9a41e667ed8cca"
+    },
+    "My Darling": {
+      "track": "My Darling",
+      "album": "Relapse",
+      "year": 2009,
+      "total": 1068,
+      "unique": 342,
+      "ratio": 0.3202247191011236,
+      "mattr": 0.6223839009287926,
+      "tokens": "f87df01d4c0ea82b"
+    },
+    "Superman": {
+      "track": "Superman",
+      "album": "The Eminem Show",
+      "year": 2002,
+      "total": 1091,
+      "unique": 266,
+      "ratio": 0.24381301558203483,
+      "mattr": 0.5567137096774194,
+      "tokens": "38debd9a8588a9af"
+    },
+    "We as Americans": {
+      "track": "We as Americans",
+      "album": "Encore",
+      "year": 2004,
+      "total": 719,
+      "unique": 288,
+      "ratio": 0.40055632823365783,
+      "mattr": 0.7059677419354838,
+      "tokens": "124357b739e9419c"
+    },
+    "The Monster": {
+      "track": "The Monster",
+      "album": "The Marshall Mathers LP 2",
+      "year": 2013,
+      "total": 671,
+      "unique": 268,
+      "ratio": 0.39940387481371087,
+      "mattr": 0.6903846153846154,
+      "tokens": "dc0f4d8af8f45a6d"
+    },
+    "Just Lose It": {
+      "track": "Just Lose It",
+      "album": "Encore",
+      "year": 2004,
+      "total": 678,
+      "unique": 258,
+      "ratio": 0.3805309734513274,
+      "mattr": 0.6938687392055267,
+      "tokens": "4cc10aa46a85f526"
+    }
+  }
+}

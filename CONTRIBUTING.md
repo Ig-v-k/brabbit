@@ -63,9 +63,16 @@ metric or feature, patch = fixes and data. To release:
 2. Set `"version"` in `package.json` (and the page version until ROADMAP phase 1 unifies them).
 3. `npm test && npm run check`, commit `chore(release): vX.Y.Z`, tag `vX.Y.Z`, push with tags.
 
+## Metrics snapshot
+
+`tests/snapshots/metrics.json` holds every number the page can show (catalogue, albums, tracks; lyrics only as
+hashes). `npm test` fails when any number changes. A refactor must keep it identical. A data or methodology change
+updates it with `npm run snapshot` in the same commit, and the diff shows the effect on the numbers.
+
 ## Pull request checklist
 
 - [ ] Tests added or updated; `npm test` green
+- [ ] Snapshot unchanged, or updated with `npm run snapshot` and the effect described
 - [ ] `npm run check` green
 - [ ] METRICS.md updated if a definition or value changes (plus the methodology log)
 - [ ] CHANGELOG `[Unreleased]` line for user-visible changes

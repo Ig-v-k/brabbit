@@ -17,7 +17,7 @@ Status: `[ ]` planned, `[~]` in progress, `[x]` done (move done items to CHANGEL
 Target map: [ARCHITECTURE.md](ARCHITECTURE.md#target-module-map). Behaviour must not change: every step keeps all
 current numbers identical (add a snapshot test of the page numbers for the whole catalogue first).
 
-- [ ] Snapshot test: all metric values for the full catalogue and per album, as JSON, compared on every run
+- [x] Snapshot test: all metric values for the full catalogue, per album and per track (`tools/snapshot.js`)
 - [ ] `core/lexicon.js`: word lists out of `utils.js`
 - [ ] `core/tokenizer.js`: `wordsOf`
 - [ ] `core/metrics.js`: metric functions take a word array (tokenize once per selection, not per metric)
