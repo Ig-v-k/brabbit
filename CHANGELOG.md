@@ -39,6 +39,9 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 
 ### Data
 
+- A track's date is now the first release of the song (ADR-0007), verified against MusicBrainz: "Space Bound"
+  2011 → 2010 (album before the single), "Venom", "Insane", "Doomsday Pt. 2", "Godzilla", "The Monster" moved to
+  earlier days of the same year.
 - Added "The Monster" (The Marshall Mathers LP 2).
 - Added "Just Lose It" (Encore).
 

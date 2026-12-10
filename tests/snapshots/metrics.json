@@ -100,8 +100,8 @@
     ],
     "evolution": {
       "trend": "increased",
-      "perDecade": 0.031949472545351125,
-      "r": 0.5189289437297685,
+      "perDecade": 0.03198870158355105,
+      "r": 0.5192039717170949,
       "periods": [
         {
           "year": 1999,
@@ -135,13 +135,8 @@
         },
         {
           "year": 2010,
-          "songs": 5,
-          "mattr": 0.7156950178915497
-        },
-        {
-          "year": 2011,
-          "songs": 1,
-          "mattr": 0.6851006711409395
+          "songs": 6,
+          "mattr": 0.710529112754159
         },
         {
           "year": 2013,
@@ -926,19 +921,14 @@
         ]
       ],
       "evolution": {
-        "trend": "decreased",
-        "perDecade": -0.31747811958793926,
-        "r": -0.35323582929040276,
+        "trend": "n/a",
+        "perDecade": 0,
+        "r": 0,
         "periods": [
           {
             "year": 2010,
-            "songs": 5,
-            "mattr": 0.7156950178915497
-          },
-          {
-            "year": 2011,
-            "songs": 1,
-            "mattr": 0.6851006711409395
+            "songs": 6,
+            "mattr": 0.710529112754159
           }
         ]
       },
@@ -1619,7 +1609,7 @@
     "Space Bound": {
       "track": "Space Bound",
       "album": "Recovery",
-      "year": 2011,
+      "year": 2010,
       "total": 695,
       "unique": 279,
       "ratio": 0.4014388489208633,
