@@ -1,0 +1,87 @@
+# Metrics catalogue
+
+The source of truth for every number on the page. Code (`public/js/utils.js`) must match this file; a change in one
+without the other is a bug. One-line explanations on the page (`index.html`, `#references`) are summaries of these
+entries.
+
+**Methodology version: 2.0** (see the [log](#methodology-log)). Numbers are comparable only within one methodology
+version.
+
+## Conventions
+
+- *words* = the output of the tokenizer for the selected tracks (all texts joined with spaces).
+- Ratios are in `0..1` and shown as percentages; "pp" = percentage points.
+- Every metric works on any selection: one track, an album, a year, the whole catalogue.
+
+## Tokenization (`wordsOf`)
+
+Applied in this order:
+
+1. Unicode NFD, combining accents removed (`Déjà` → `deja`).
+2. Lower case.
+3. Curly quotes, `ʼ` and backtick → `'`.
+4. Tokens containing a digit are dropped (`2Pac`, `24/7`, `'73`).
+5. Stutters collapsed: `x-` followed by a word starting with `x` is removed (`L-l-l-let` → `let`).
+6. Every character other than `a-z`, `'` and whitespace splits words (hyphens included: `space-bound` → `space bound`).
+7. Apostrophes at word edges removed (`'cause` → `cause`, `lookin'` → `lookin`), inner ones kept (`don't`).
+
+Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
+- annotations such as `[*slurp*]` or `*[Dr Dre]*` are counted as words;
+- reduplications are collapsed like stutters (`bye-bye` → `bye`);
+- `it's` and `its` are different words (intended), but `gonna` is not expanded.
+
+## Vocabulary
+
+| Metric | Function | Definition | Reads as | Limitations |
+|---|---|---|---|---|
+| Total | `total` | number of words | text length | — |
+| Unique | `unique` | number of distinct words | vocabulary size | grows with length |
+| Unique ratio (TTR) | `uniqueRatio` | unique / total | share of distinct words | falls as texts get longer: compare equal lengths only |
+| MATTR | `MATTR` | mean TTR of every window of 100 consecutive words | length-independent richness | texts ≤ 100 words fall back to plain TTR |
+| NWI | `NWI` | total / unique | "a new word every N words"; lower = denser | inverse of TTR, same length bias |
+| Repeat interval | `repeatInterval` | mean distance in words between two consecutive uses of the same word | low = hooks, refrains | 0 when nothing repeats |
+| Hapax legomena | `hapax` | words used exactly once; count and share of unique | one-time vocabulary | share falls with length |
+| Top words | `topWords` | most frequent words; `contentOnly` skips function words | what the text is about | ties keep first-seen order |
+
+## Form
+
+| Metric | Function | Definition | Limitations |
+|---|---|---|---|
+| Syllables | `syllablesOf`, `syllables`, `averageOf` | vowel groups (`aeiouy`), minus a silent final `e` (not after a vowel, not `-le`), minimum 1; distribution and weighted mean | heuristic: `-ed` endings, `y` as a consonant and diphthongs are miscounted |
+| Characters | `characterCount`, `averageOf` | letters per word, apostrophes not counted; distribution and weighted mean | — |
+
+## Style
+
+| Metric | Function | Definition | Limitations |
+|---|---|---|---|
+| Parts of speech | `pos` | dictionary lookup in order article, determiner, pronoun, preposition, conjunction, auxiliary, verb, interjection; the rest is `other` | context-free: `like` is always a preposition, `that` always a determiner; `other` is mostly nouns and adjectives |
+| Lexical density | `lexicalDensity` | share of words that are not function words (articles, determiners, prepositions, conjunctions, pronouns, auxiliaries, interjections) | depends on the word lists |
+| Pronoun focus | `pronounFocus` | counts of first person (`i`, `me`, `my`, ...) and second person (`you`, `your`, `ya`, ...) words; ratio = first / second | ratio is `Infinity` when there is no second person word |
+
+## Time
+
+| Metric | Function | Definition | Limitations |
+|---|---|---|---|
+| Year | `yearOf` | year from `dd.mm.yyyy` | release date of the album, not of writing |
+| Periods | `MATTRPeriods` | MATTR of all texts of a year pooled together | years with one short track are noisy |
+| Evolution | `evolution`, `linearRegression` | least-squares slope of **per-track** MATTR by year ×10 = pp per decade; Pearson `r`; trend `increased`/`decreased` when \|change\| ≥ 1 pp, else `stable`; `n/a` for one year | per-track points vs pooled periods are different views, both shown |
+
+## Per track (tracks table)
+
+`trackStats(song)` → `{track, album, year, total, unique, ratio, mattr}` with the definitions above.
+
+## Adding or changing a metric
+
+1. Write the entry here first: definition, function, reading, limitations.
+2. Implement it as a pure function of a word list (see [ARCHITECTURE](ARCHITECTURE.md#extension-points)).
+3. Tests with invented text covering the edge cases listed under limitations.
+4. A one-line explanation on the page.
+5. If existing numbers change, add a line to the methodology log and to CHANGELOG (`Changed`), and bump the
+   methodology version: minor for a refinement, major when numbers are no longer comparable.
+
+## Methodology log
+
+| Version | Date | Change |
+|---|---|---|
+| 2.0 | 2026-11-23 | TTR shown as a ratio (was a fraction with %); NWI = total / unique; evolution = per-decade MATTR trend with `r` (was always "decreased"); tokenizer handles apostrophes, hyphens, stutters, digits, accents; new: MATTR, repeat interval, hapax, lexical density, pronoun focus, top content words, average syllables and word length |
+| 1.x | 2024 | initial metrics: unique, total, unique ratio, NWI, syllables, characters, POS, evolution, top words |

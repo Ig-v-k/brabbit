@@ -1,0 +1,56 @@
+# Roadmap
+
+Planned work in order. Each item becomes a branch and, when done, a CHANGELOG line; items that change numbers also
+get a methodology log entry in [METRICS.md](METRICS.md#methodology-log). New ideas go to [Ideas](#ideas) first.
+
+Status: `[ ]` planned, `[~]` in progress, `[x]` done (move done items to CHANGELOG and delete them here).
+
+## Phase 0 — Project control
+
+- [x] AGENTS.md, architecture, metrics catalogue, data contract, ADRs, CONTRIBUTING, CHANGELOG
+- [x] Conventional Commits hook and CI check, changelog format check, docs link check, ADR index check
+- [ ] Tag `v2.0.0` on the v2.0 commit and `v2.1.0` on the next release, then GitHub releases from CHANGELOG
+
+## Phase 1 — Modular core
+
+Target map: [ARCHITECTURE.md](ARCHITECTURE.md#target-module-map). Behaviour must not change: every step keeps all
+current numbers identical (add a snapshot test of the page numbers for the whole catalogue first).
+
+- [ ] Snapshot test: all metric values for the full catalogue and per album, as JSON, compared on every run
+- [ ] `core/lexicon.js`: word lists out of `utils.js`
+- [ ] `core/tokenizer.js`: `wordsOf`
+- [ ] `core/metrics.js`: metric functions take a word array (tokenize once per selection, not per metric)
+- [ ] `core/stats.js`: `trackStats`, `MATTRPeriods`, `evolution`, `linearRegression`, `yearOf`, selections by album/year
+- [ ] `ui/format.js` + one file per page block; `main.js` becomes the composition root
+- [ ] Single version source: page version read from one constant generated from `package.json` (no `vrsn` drift)
+- [ ] Remove `utils.js` once empty; update tests to import the new modules
+
+## Phase 2 — Accuracy
+
+- [ ] Exclude annotations (`[...]`, `*...*`) from the token stream (use `Lyrics.normalize` rules, do not duplicate)
+- [ ] Distinguish reduplication (`bye-bye`) from stutters (`l-l-let`) in the tokenizer
+- [ ] Syllables: validate the heuristic against a pronunciation dictionary sample, document the error rate
+- [ ] POS: report the share of `other` and the dictionary coverage next to the POS line
+- [ ] Pronoun focus: define the ratio when there is no second person word (show "only I" instead of ∞)
+- [ ] Confidence: show the word count next to every metric of a small selection; warn below 100 words (MATTR window)
+- [ ] Release dates: verify every album date against an official source, record the source per album
+
+## Phase 3 — Illustrative statistics
+
+- [ ] Charts for distributions and the evolution trend (no dependencies: inline SVG)
+- [ ] Compare two selections side by side (album vs album, era vs era)
+- [ ] Per-track detail view with all metrics
+- [ ] Shareable URL state (`?album=…`)
+
+## Phase 4 — Data coverage
+
+- [ ] Coverage table: tracks per album in the data vs. on the album
+- [ ] Data issue template for corrections (title, album, date)
+
+## Ideas
+
+Unscheduled; promote to a phase with a short note on value and cost.
+
+- Rhyme density (multi-syllable rhyme detection)
+- Featured artists excluded from the text (needs speaker annotations)
+- Word clouds per era
