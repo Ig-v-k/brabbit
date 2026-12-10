@@ -41,6 +41,7 @@ node tools/brabbit.js help    # инструмент текстов (добав�
 | [docs/METRICS.md](docs/METRICS.md) | каждая метрика: определение, функция, ограничения |
 | [docs/DATA.md](docs/DATA.md) | контракт данных, добавление треков, правила текста |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | план работ по фазам |
+| [docs/JOURNAL.md](docs/JOURNAL.md) | журнал сессий: результаты, решения, следующие шаги |
 | [docs/adr/](docs/adr/README.md) | архитектурные решения (ADR) |
 | [CHANGELOG.md](CHANGELOG.md) | что изменилось, по версиям |
 

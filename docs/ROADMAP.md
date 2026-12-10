@@ -4,6 +4,13 @@ Planned work in order. Each item becomes a branch and, when done, a CHANGELOG li
 get a methodology log entry in [METRICS.md](METRICS.md#methodology-log). New ideas go to [Ideas](#ideas) first.
 
 Status: `[ ]` planned, `[~]` in progress, `[x]` done (move done items to CHANGELOG and delete them here).
+Latest state and hand-over: [JOURNAL.md](JOURNAL.md).
+
+## Next up
+
+1. Merge `feat/track-dates` (contains the whole branch chain) into `master`, release v2.2.0.
+2. Check the year-only track dates by hand (phase 2).
+3. Phase 3: charts and comparison.
 
 ## Phase 0 — Project control
 
@@ -11,6 +18,7 @@ Status: `[ ]` planned, `[~]` in progress, `[x]` done (move done items to CHANGEL
 - [x] Conventional Commits hook and CI check, changelog format check, docs link check, ADR index check
 - [x] Tags `v2.0.0` (v2.0 commit) and `v2.1.0`
 - [ ] GitHub releases from CHANGELOG (on push)
+- [ ] Release v2.2.0: phase 1 + phase 2 (methodology 2.1)
 
 ## Phase 1 — Modular core
 
@@ -37,7 +45,7 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 - [x] Pronoun focus: define the ratio when there is no second person word (show "only I" instead of ∞)
 - [x] Confidence: the summary warns below 100 words (MATTR window) with the word count
 - [x] Track dates = first release of the song, verified against MusicBrainz ([ADR-0007](adr/0007-track-release-dates.md))
-- [ ] Check by hand the 13 tracks where MusicBrainz has only a year (`npm run dates` lists them as `partial`)
+- [ ] Check by hand the 15 tracks where MusicBrainz has only a year (`npm run dates` lists them as `partial`)
 
 ## Phase 3 — Illustrative statistics
 

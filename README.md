@@ -45,6 +45,7 @@ node tools/brabbit.js help    # lyrics tool (add / update / check / fix tracks)
 | [docs/METRICS.md](docs/METRICS.md) | every metric: definition, function, limitations |
 | [docs/DATA.md](docs/DATA.md) | data contract, adding tracks, text rules |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | planned work by phase |
+| [docs/JOURNAL.md](docs/JOURNAL.md) | session log: results, decisions, next steps |
 | [docs/adr/](docs/adr/README.md) | architecture decision records |
 | [CHANGELOG.md](CHANGELOG.md) | what changed, per version |
 

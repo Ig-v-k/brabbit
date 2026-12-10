@@ -17,7 +17,7 @@ Accuracy beats features: a wrong number is a bug, an unexplained number is a bug
 | add or change a metric, tokenizer, word list | [docs/METRICS.md](docs/METRICS.md) (definitions, methodology versioning) |
 | add or fix a track | [docs/DATA.md](docs/DATA.md) (data contract, lyrics tool) |
 | make a decision that is hard to reverse | [docs/adr/](docs/adr/README.md) (write an ADR) |
-| pick the next thing to do | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| start a session, pick the next thing to do | [docs/JOURNAL.md](docs/JOURNAL.md) (latest state), [docs/ROADMAP.md](docs/ROADMAP.md) |
 | commit, version, release | [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) |
 
 ## Commands
@@ -56,7 +56,8 @@ Full version and the current-vs-target module map: [docs/ARCHITECTURE.md](docs/A
 4. Add a line to `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for anything a reader of the site would notice.
 5. New architectural decision → new ADR, listed in [docs/adr/README.md](docs/adr/README.md).
 6. `npm test` and `npm run check` green.
-7. Commit with [Conventional Commits](CONTRIBUTING.md#commit-messages): `type(scope): summary`.
+7. At the end of a session: a dated entry in [docs/JOURNAL.md](docs/JOURNAL.md) (done, numbers, decisions, open, next).
+8. Commit with [Conventional Commits](CONTRIBUTING.md#commit-messages): `type(scope): summary`.
 
 ## Hard rules
 

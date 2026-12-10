@@ -1,0 +1,62 @@
+# Journal
+
+One entry per working session, newest first: what was done, what it changed in the numbers, decisions, open
+questions and the next step. The journal is the hand-over between sessions (people and agents); CHANGELOG is for
+readers of the site, ROADMAP for the plan, ADRs for the reasons.
+
+## 2026-12-10
+
+### Branches
+
+Work is not pushed from the working machine; it travels as a git bundle (`git bundle create ... --all`). Each branch
+starts from the previous one:
+
+```
+master ── docs/project-control (v2.1.0) ── feat/accuracy ── feat/syllable-dictionary ── feat/track-dates
+```
+
+`feat/track-dates` holds everything; merging it into `master` brings the whole chain. Tags: `v2.0.0` (405ab50),
+`v2.1.0` (eea5579).
+
+### Done
+
+| Area | Result |
+|---|---|
+| Lyrics tool | `public/js/lyrics.js` (text rules) + `tools/brabbit.js` (Node API, CLI), `lyrics.txt` template |
+| Project control | AGENTS.md, ARCHITECTURE, METRICS, DATA, ROADMAP, CONTRIBUTING, CHANGELOG, ADR 0001-0007, README.ru; checks for commit messages, changelog, docs links, ADR index (hook + CI) |
+| Release | v2.1.0 (lyrics tool, project control, "The Monster", "Just Lose It") |
+| Phase 1 — modular core | `utils.js` split into `core/` (Lexicon, Collections, Tokenizer, Metrics, Stats); `main.js` split into `ui/` blocks with pure text builders; single version source. Snapshot of every page number and all 14 rendered selections identical before and after |
+| Phase 2 — accuracy | annotations are not words; whole-word repeats are words; POS coverage shown; pronoun ratio defined without "you"; small-selection note; syllables from the CMU dictionary; track dates = first release, verified against MusicBrainz |
+
+### Effect on the numbers (whole catalogue, methodology 2.0 → 2.1)
+
+| Change | Words | Unique | MATTR | Other |
+|---|---|---|---|---|
+| start | 37,785 | 4,981 | 68.018% | |
+| annotations removed (4 tracks) | 37,769 | 4,971 | 68.006% | |
+| whole-word repeats kept (20 tracks) | 37,967 | 4,971 | 67.727% | |
+| CMU syllables (97.1% of words) | | | | 1.258 → 1.248 syllables per word |
+| first-release dates (6 tracks) | | | | evolution +3.19 → +3.20 pp per decade, year 2011 gone |
+
+Validation: the old syllable heuristic is exact for 87.5% of dictionary words (mean absolute error 0.126); the POS
+dictionary recognizes 57.9% of words.
+
+### Decisions
+
+- `date` = first release of the song itself; the album is only the collection it belongs to (ADR-0007).
+- Dates: MusicBrainz as the verification source, earliest evidence wins, never a later or year-only date.
+- Syllables: CMU Pronouncing Dictionary pinned to a commit, subset in `public/syllables.js`, refreshed per release,
+  no runtime API (ADR-0006).
+- Versions: major = methodology break, minor = feature, patch = fixes and data (ADR-0005).
+
+### Open questions
+
+- 15 tracks have only a year in MusicBrainz (`npm run dates` → `partial`); their dates stay as they are until checked
+  by hand. Notable: "My Name Is" (MusicBrainz 1998, data 25.01.1999), "My Darling" (MusicBrainz 2005, a leak?).
+- Release of the work after v2.1.0: v2.2.0 (new features, methodology 2.1) after merging `feat/track-dates`.
+
+### Next
+
+1. Merge the branch chain into `master`, release v2.2.0 (`npm run dates`, `npm run dictionary`, snapshot, tag).
+2. Check the 15 year-only dates by hand.
+3. Phase 3: inline SVG charts (distributions, evolution), compare two selections.
