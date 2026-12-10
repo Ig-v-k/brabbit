@@ -9,7 +9,8 @@ Status: `[ ]` planned, `[~]` in progress, `[x]` done (move done items to CHANGEL
 
 - [x] AGENTS.md, architecture, metrics catalogue, data contract, ADRs, CONTRIBUTING, CHANGELOG
 - [x] Conventional Commits hook and CI check, changelog format check, docs link check, ADR index check
-- [ ] Tag `v2.0.0` on the v2.0 commit and `v2.1.0` on the next release, then GitHub releases from CHANGELOG
+- [x] Tags `v2.0.0` (v2.0 commit) and `v2.1.0`
+- [ ] GitHub releases from CHANGELOG (on push)
 
 ## Phase 1 — Modular core
 

@@ -6,6 +6,8 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-10
+
 ### Added
 
 - Lyrics tool: shared text rules for the page, tests and a `brabbit` CLI (add, update, remove, fix, check, list,
@@ -52,5 +54,6 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 Pre-SemVer page versions 1.64 to 1.81: first page with unique and total words, unique ratio, NWI, syllables, word
 length, parts of speech, evolution, top words, word mix, rhyme groups, references; tracks added one by one.
 
-[Unreleased]: https://github.com/Ig-v-k/brabbit/compare/405ab50...HEAD
-[2.0.0]: https://github.com/Ig-v-k/brabbit/commit/405ab50
+[Unreleased]: https://github.com/Ig-v-k/brabbit/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Ig-v-k/brabbit/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/Ig-v-k/brabbit/releases/tag/v2.0.0

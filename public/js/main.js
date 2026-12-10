@@ -1,4 +1,4 @@
-const vrsn = '2.0';
+const vrsn = '2.1';
 const ALL = '';
 
 document.addEventListener('DOMContentLoaded', onLoad);
