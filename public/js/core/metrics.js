@@ -143,6 +143,14 @@ const Metrics = ((Lexicon, Collections) => {
         return Collections.tally(pos(words).map(({tag}) => tag));
     }
 
+    /** Share of words found in the part-of-speech dictionary (not tagged "other"), 0..1. */
+    function posCoverage(words) {
+        if (words.length === 0) {
+            return 0;
+        }
+        return pos(words).filter(({tag}) => tag !== 'other').length / words.length;
+    }
+
     /** Share of content words (everything except function words and interjections). */
     function lexicalDensity(words) {
         if (words.length === 0) {
@@ -151,7 +159,7 @@ const Metrics = ((Lexicon, Collections) => {
         return words.filter(word => !Lexicon.FUNCTION_WORDS.has(word)).length / words.length;
     }
 
-    /** "I" vs "you" focus: counts of first and second person words, ratio = first / second. */
+    /** "I" vs "you" focus: counts of first and second person words; ratio = first / second, null without "you". */
     function pronounFocus(words) {
         let i = 0;
         let you = 0;
@@ -159,7 +167,7 @@ const Metrics = ((Lexicon, Collections) => {
             if (FIRST_PERSON.has(word)) i++;
             else if (SECOND_PERSON.has(word)) you++;
         }
-        return {i, you, ratio: you === 0 ? Infinity : i / you};
+        return {i, you, ratio: you === 0 ? null : i / you};
     }
 
     /** Most frequent words as [word, count]. With `contentOnly` function words are skipped. */
@@ -182,7 +190,7 @@ const Metrics = ((Lexicon, Collections) => {
 
     return Object.freeze({
         MATTR_WINDOW, counts, total, unique, uniqueRatio, NWI, repeatInterval, MATTR, hapax, syllablesOf, syllables,
-        characterCount, averageOf, pos, posCounts, lexicalDensity, pronounFocus, topWords, rhymes
+        characterCount, averageOf, pos, posCounts, posCoverage, lexicalDensity, pronounFocus, topWords, rhymes
     });
 })(
     typeof Lexicon !== 'undefined' ? Lexicon : require('./lexicon.js'),

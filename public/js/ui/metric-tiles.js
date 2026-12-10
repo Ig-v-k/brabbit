@@ -16,15 +16,17 @@ const MetricTiles = ((Stats, Metrics, Collections, Format) => {
 
     function posText(words) {
         const counts = Metrics.posCounts(words);
-        return Collections.sortBy(Object.entries(counts), 'desc')
+        const shares = Collections.sortBy(Object.entries(counts), 'desc')
             .map(([tag, count]) => `${tag}: ${Format.percent(count / words.length)}`)
             .join(', ');
+        return `${shares}. The dictionary recognizes ${Format.percent(Metrics.posCoverage(words))} of words`;
     }
 
     function pronounText(words) {
         const {i, you, ratio} = Metrics.pronounFocus(words);
-        const times = Number.isFinite(ratio) ? `${Format.number(ratio, 2)}×` : '∞';
-        return `"I" ${Format.number(i)} vs "you" ${Format.number(you)}, ratio ${times}`;
+        const counts = `"I" ${Format.number(i)} vs "you" ${Format.number(you)}`;
+        if (ratio !== null) return `${counts}, ratio ${Format.number(ratio, 2)}×`;
+        return i > 0 ? `${counts}, only "I"` : `${counts}, no "I" or "you"`;
     }
 
     function texts(songs) {

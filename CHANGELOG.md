@@ -6,9 +6,15 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 
 ## [Unreleased]
 
+### Added
+
+- Parts of speech line shows how much of the text the dictionary recognizes.
+- The summary warns when a selection is shorter than the 100-word MATTR window.
+
 ### Changed
 
 - The page shows the full version number (`v2.1.0`).
+- Pronoun focus without any "you" reads "only I" (or "no I or you") instead of ∞.
 - Methodology 2.1: annotations such as `[*laughs*]` or `*[Dr Dre]*` are no longer counted as words
   (catalogue: 37,785 → 37,769 words, 4,981 → 4,971 unique).
 - Methodology 2.1: whole-word repeats such as `ooh-ooh` or `win-win` count as two words instead of being

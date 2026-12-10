@@ -28,6 +28,9 @@ test('MetricTiles.texts covers every tile with readable text', () => {
     assert.equal(texts['unique-val'], '6 words');
     assert.equal(texts['pronoun-val'], '"I" 3 vs "you" 1, ratio 3.00×');
     assert.match(texts['evolution-val'], /^increased \(\+/);
+    assert.match(texts['pos-val'], /The dictionary recognizes \d+\.\d% of words$/);
+    assert.equal(MetricTiles.texts([{...SONGS[1], text: 'I me'}])['pronoun-val'], '"I" 2 vs "you" 0, only "I"');
+    assert.equal(MetricTiles.texts([{...SONGS[1], text: 'cat dog'}])['pronoun-val'], '"I" 0 vs "you" 0, no "I" or "you"');
     for (const [id, text] of Object.entries(texts)) assert.doesNotMatch(text, /NaN|undefined/, id);
 });
 
@@ -36,6 +39,7 @@ test('Summary.text names the richest and the most repetitive track', () => {
     assert.match(text, /^2 tracks, 12 words\./);
     assert.match(text, /Richest vocabulary: "Rich" .* most repetitive: "Poor"/);
     assert.doesNotMatch(Summary.text([SONGS[0]]), /Richest/);
+    assert.match(text, /Small selection \(12 words\)/);
 });
 
 test('TracksTable: rows, sorting and next sort state', () => {

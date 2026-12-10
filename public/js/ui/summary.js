@@ -11,12 +11,17 @@ const Summary = ((Stats, Metrics, Format) => {
         let result = `${Format.plural(songs.length, 'track')}, ${Format.number(Metrics.total(words))} words. ` +
             `A new word appears every ${Format.number(Metrics.NWI(words), 1)} words and ` +
             `${Format.percent(share, 0)} of the vocabulary is used only once. `;
-        if (Number.isFinite(ratio)) {
+        if (ratio !== null) {
             result += `"I" is said ${Format.number(ratio, 1)}× more often than "you". `;
         }
         if (rows.length > 1) {
             result += `Richest vocabulary: "${richest.track}" (MATTR ${Format.percent(richest.mattr)}), ` +
                 `most repetitive: "${poorest.track}" (${Format.percent(poorest.mattr)}).`;
+        }
+        const total = Metrics.total(words);
+        if (total < Metrics.MATTR_WINDOW) {
+            result += ` Small selection (${Format.number(total)} words): below ${Metrics.MATTR_WINDOW} words MATTR equals ` +
+                'the plain unique ratio, compare with care.';
         }
         return result;
     }

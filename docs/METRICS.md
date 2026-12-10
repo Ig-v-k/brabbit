@@ -53,9 +53,9 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 | Metric | Function | Definition | Limitations |
 |---|---|---|---|
-| Parts of speech | `pos` | dictionary lookup in order article, determiner, pronoun, preposition, conjunction, auxiliary, verb, interjection; the rest is `other` | context-free: `like` is always a preposition, `that` always a determiner; `other` is mostly nouns and adjectives |
+| Parts of speech | `pos`, `posCounts`, `posCoverage` | dictionary lookup in order article, determiner, pronoun, preposition, conjunction, auxiliary, verb, interjection; the rest is `other`; coverage = share of words not `other`, shown next to the shares | context-free: `like` is always a preposition, `that` always a determiner; `other` is mostly nouns and adjectives |
 | Lexical density | `lexicalDensity` | share of words that are not function words (articles, determiners, prepositions, conjunctions, pronouns, auxiliaries, interjections) | depends on the word lists |
-| Pronoun focus | `pronounFocus` | counts of first person (`i`, `me`, `my`, ...) and second person (`you`, `your`, `ya`, ...) words; ratio = first / second | ratio is `Infinity` when there is no second person word |
+| Pronoun focus | `pronounFocus` | counts of first person (`i`, `me`, `my`, ...) and second person (`you`, `your`, `ya`, ...) words; ratio = first / second, `null` without a second person word (shown as "only I" or "no I or you") | — |
 
 ## Time
 
@@ -64,6 +64,10 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 | Year | `yearOf` | year from `dd.mm.yyyy` | release date of the album, not of writing |
 | Periods | `MATTRPeriods` | MATTR of all texts of a year pooled together | years with one short track are noisy |
 | Evolution | `evolution`, `linearRegression` | least-squares slope of **per-track** MATTR by year ×10 = pp per decade; Pearson `r`; trend `increased`/`decreased` when \|change\| ≥ 1 pp, else `stable`; `n/a` for one year | per-track points vs pooled periods are different views, both shown |
+
+## Small selections
+
+Below 100 words (the MATTR window) MATTR equals the plain unique ratio; the summary then says so with the word count.
 
 ## Per track (tracks table)
 

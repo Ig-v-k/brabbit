@@ -91,7 +91,9 @@ test('pos tags with "other" fallback', () => {
 test('lexicalDensity and pronounFocus', () => {
     assert.equal(Metrics.lexicalDensity(words('the rabbit and the hat')), 0.4);
     assert.deepEqual(Metrics.pronounFocus(words("I'm me you")), {i: 2, you: 1, ratio: 2});
-    assert.equal(Metrics.pronounFocus(words('me')).ratio, Infinity);
+    assert.equal(Metrics.pronounFocus(words('me')).ratio, null);
+    assert.equal(Metrics.posCoverage(words('the rabbit and the hat')), 0.6);
+    assert.equal(Metrics.posCoverage([]), 0);
 });
 
 test('topWords', () => {
