@@ -6,6 +6,10 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 
 ## [Unreleased]
 
+### Changed
+
+- The page shows the full version number (`v2.1.0`).
+
 ## [2.1.0] - 2026-12-10
 
 ### Added

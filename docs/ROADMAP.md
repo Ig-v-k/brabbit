@@ -24,8 +24,8 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 - [x] `core/stats.js`: `trackStats`, `MATTRPeriods`, `evolution`, `linearRegression`, `yearOf`, selections by album
 - [x] `core/collections.js`: generic array helpers (`pluck`, `sortBy`, `tally`, `shuffle`)
 - [x] Page smoke test: scripts of `index.html` run in order on a DOM stub
-- [ ] `ui/format.js` + one file per page block; `main.js` becomes the composition root
-- [ ] Single version source: page version read from one constant generated from `package.json` (no `vrsn` drift)
+- [x] `ui/format.js` + one file per page block; `main.js` becomes the composition root
+- [x] Single version source: `public/js/version.js`, equal to `package.json` (enforced by a test)
 - [x] Remove `utils.js`; tests import the new modules
 
 ## Phase 2 — Accuracy

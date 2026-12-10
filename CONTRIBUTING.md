@@ -60,7 +60,7 @@ SemVer adapted to statistics ([ADR-0005](docs/adr/0005-change-tracking.md)): maj
 metric or feature, patch = fixes and data. To release:
 
 1. Rename `[Unreleased]` to `[X.Y.Z] - yyyy-mm-dd`, add a new empty `[Unreleased]`.
-2. Set `"version"` in `package.json` (and the page version until ROADMAP phase 1 unifies them).
+2. Set `"version"` in `package.json` and `VERSION` in `public/js/version.js` (a test keeps them equal).
 3. `npm test && npm run check`, commit `chore(release): vX.Y.Z`, tag `vX.Y.Z`, push with tags.
 
 ## Metrics snapshot

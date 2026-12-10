@@ -72,7 +72,9 @@ index.html                 page: metric blocks and their one-line explanations (
 public/data.js             tracks: [{track, album, date: "dd.mm.yyyy", text}]
 public/js/lyrics.js        text rules: normalize, validate, serialize data.js (browser + Node)
 public/js/core/            Lexicon, Collections, Tokenizer, Metrics, Stats (pure, browser + Node)
-public/js/main.js          rendering
+public/js/ui/              Format, Dom and one module per page block (pure text + render)
+public/js/version.js       page version, equal to package.json
+public/js/main.js          composition root: data -> songs -> page blocks
 tools/brabbit.js           lyrics tool: Node API + CLI
 tools/checks/              repository checks (commit message, changelog, docs links, ADR index)
 tests/                     node:test unit tests

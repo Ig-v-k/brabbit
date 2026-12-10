@@ -24,6 +24,14 @@
     <script src="public/js/core/stats.js" defer></script>
     <script src="public/js/lyrics.js" defer></script>
     <script src="public/data.js" defer></script>
+    <script src="public/js/version.js" defer></script>
+    <script src="public/js/ui/format.js" defer></script>
+    <script src="public/js/ui/dom.js" defer></script>
+    <script src="public/js/ui/metric-tiles.js" defer></script>
+    <script src="public/js/ui/summary.js" defer></script>
+    <script src="public/js/ui/tracks-table.js" defer></script>
+    <script src="public/js/ui/words-panel.js" defer></script>
+    <script src="public/js/ui/album-select.js" defer></script>
     <script src="public/js/main.js" defer></script>
 </head>
 <body>
@@ -76,8 +84,8 @@
                 <table id="tracks-table"></table>
             </div>
             <div>
-                <button type="button" onclick="mixWords();">Mix</button>
-                <button type="button" onclick="openDialogBy('findWordDialog');">Find word</button>
+                <button type="button" id="mix-button">Mix</button>
+                <button type="button" id="find-word-button">Find word</button>
             </div>
             <small><i id="text">load...</i></small>
             <p id="tracks">load...</p>

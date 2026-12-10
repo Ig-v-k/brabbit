@@ -55,7 +55,11 @@ Rules:
 | `public/js/core/tokenizer.js` | tokenizer | ok: `Tokenizer.wordsOf` |
 | `public/js/core/metrics.js` | metrics | ok: `Metrics`, every function takes a word array |
 | `public/js/core/stats.js` | stats | ok: `Stats`, selections, per-track rows, trends |
-| `public/js/main.js` | UI | mixes formatting, aggregation calls and DOM writes; split planned |
+| `public/js/ui/format.js` | UI | ok: `Format`, pure display strings |
+| `public/js/ui/dom.js` | UI | ok: `Dom`, the only element lookup |
+| `public/js/ui/metric-tiles.js`, `summary.js`, `tracks-table.js`, `words-panel.js`, `album-select.js` | UI | ok: one page block each; pure `texts()`/`text()`/`rows()`/`options()` + `render()` |
+| `public/js/version.js` | — | ok: `VERSION`, equal to `package.json` |
+| `public/js/main.js` | — | ok: composition root only |
 | `tools/brabbit.js` | tools | ok: Node API over `lyrics.js` + CLI |
 | `tools/checks/*.js` | tools | ok: one check per file, pure `check()` + thin CLI |
 
