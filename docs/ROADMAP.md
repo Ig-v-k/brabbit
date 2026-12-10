@@ -36,8 +36,8 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 - [x] POS: report the share of `other` and the dictionary coverage next to the POS line
 - [x] Pronoun focus: define the ratio when there is no second person word (show "only I" instead of ∞)
 - [x] Confidence: the summary warns below 100 words (MATTR window) with the word count
-- [ ] Release dates: verify every album date against an official source, record the source per album
-  (needs the maintainer: which sources count as official)
+- [x] Track dates = first release of the song, verified against MusicBrainz ([ADR-0007](adr/0007-track-release-dates.md))
+- [ ] Check by hand the 13 tracks where MusicBrainz has only a year (`npm run dates` lists them as `partial`)
 
 ## Phase 3 — Illustrative statistics
 

@@ -7,8 +7,8 @@
 | Field | Type | Rule |
 |---|---|---|
 | `track` | string | title as officially released; unique (case ignored) |
-| `album` | string | album as officially released |
-| `date` | string | album release date, `dd.mm.yyyy`, a real date, year 1988..current |
+| `album` | string | album the track belongs to, as officially released |
+| `date` | string | first release of the song itself (single, album or soundtrack, whichever came first), `dd.mm.yyyy`, a real date, year 1988..current ([ADR-0007](adr/0007-track-release-dates.md)) |
 | `text` | string | lyrics in one line, single spaces; no line breaks, no invisible characters, no cyrillic look-alikes |
 
 One record per line, file format owned by `Lyrics.dataSource` ([ADR-0003](adr/0003-single-source-of-text-rules.md)).
@@ -19,7 +19,8 @@ One record per line, file format owned by `Lyrics.dataSource` ([ADR-0003](adr/00
 1. Paste the lyrics into [`lyrics.txt`](../lyrics.txt) under its `#` comment lines.
 2. Preview: `node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt --dry-run`
 3. Add: the same command without `--dry-run`.
-4. `npm run dictionary`, `npm run snapshot`, `npm test`, then empty `lyrics.txt` back to its comments.
+4. `npm run dates -- --track "Title"` (verify the date against MusicBrainz, `--apply` if it is earlier), `npm run dictionary`,
+   `npm run snapshot`, `npm test`, then empty `lyrics.txt` back to its comments.
 5. Commit as `data: add "Title"` and add the track under `### Data` in CHANGELOG `[Unreleased]`.
 
 Other operations: `update`, `remove`, `fix`, `check --all`, `list`, `show` (see `node tools/brabbit.js help`).
@@ -38,7 +39,7 @@ Defined once in `public/js/lyrics.js`:
 ## Sources and rights
 
 Lyrics belong to their rights holders (see the page footer). The project stores them only to compute statistics.
-Use official releases for titles and dates. Never copy lyrics into docs, tests, issues or commit messages.
+Use official releases for titles. Dates are verified with `npm run dates` against MusicBrainz (earliest evidence wins). Never copy lyrics into docs, tests, issues or commit messages.
 
 ## Quality backlog
 

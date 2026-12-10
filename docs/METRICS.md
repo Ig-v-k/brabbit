@@ -61,7 +61,7 @@ Known limitations (tracked in [ROADMAP](ROADMAP.md#phase-2--accuracy)):
 
 | Metric | Function | Definition | Limitations |
 |---|---|---|---|
-| Year | `yearOf` | year from `dd.mm.yyyy` | release date of the album, not of writing |
+| Year | `yearOf` | year from `dd.mm.yyyy` | first release of the song ([ADR-0007](adr/0007-track-release-dates.md)), not the date of writing |
 | Periods | `MATTRPeriods` | MATTR of all texts of a year pooled together | years with one short track are noisy |
 | Evolution | `evolution`, `linearRegression` | least-squares slope of **per-track** MATTR by year ×10 = pp per decade; Pearson `r`; trend `increased`/`decreased` when \|change\| ≥ 1 pp, else `stable`; `n/a` for one year | per-track points vs pooled periods are different views, both shown |
 

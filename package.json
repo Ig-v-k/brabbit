@@ -9,6 +9,7 @@
     "hooks": "git config core.hooksPath .githooks",
     "lyrics": "node tools/brabbit.js",
     "dictionary": "node tools/dictionary.js",
+    "dates": "node tools/release-dates.js",
     "snapshot": "node tools/snapshot.js --write"
   },
   "author": "Ihor Vysotskyi",

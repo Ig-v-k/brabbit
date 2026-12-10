@@ -28,6 +28,7 @@ npm run check                 # repository checks: changelog format, docs links,
 npm run hooks                 # once per clone: enable the commit-msg hook (.githooks)
 node tools/brabbit.js help    # lyrics tool: add / update / check / fix tracks in public/data.js
 npm run dictionary            # refresh public/syllables.js (per release, after adding tracks)
+npm run dates                 # verify track dates against MusicBrainz (--apply: earlier dates only)
 ```
 
 No build step and no runtime dependencies ([ADR-0002](docs/adr/0002-no-build-no-dependencies.md)). Open
