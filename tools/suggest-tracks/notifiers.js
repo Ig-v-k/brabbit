@@ -1,6 +1,8 @@
 // Notifiers: where suggestions go. Each notifier takes the result {suggestions, missing, total, ...} and a context
-// {write, run}; text builders are pure, side effects go through the context so tests (and other systems) can swap them.
+// {write, run, lyrics?}; text builders are pure, side effects go through the context so tests (and other systems) can swap them.
 // Add a notifier: one function here, registered in NOTIFIERS by name.
+
+const LyricsLink = require('./lyrics-link.js');
 
 /** "Title — Album (2010)" */
 function label({track, album, year}) {
@@ -50,19 +52,24 @@ function toastLines({suggestions}) {
 /**
  * Toast XML (Windows ToastGeneric). Windows shows at most three text elements (title up to 2 lines, body up to 4),
  * so the title is one short line and all suggestions share one body element, one line each.
+ * With `launch` (a URI) a click on the toast or on its button opens that URI.
  */
-function toastXml(result) {
-    return `<toast><visual><binding template="ToastGeneric"><text>${escapeXml(toastTitle(result))}</text>`
-        + `<text>${escapeXml(toastLines(result).join('\n'))}</text></binding></visual></toast>`;
+function toastXml(result, {launch} = {}) {
+    const open = launch ? ` activationType="protocol" launch="${escapeXml(launch)}"` : '';
+    const actions = launch ? `<actions><action content="Open lyrics.txt" activationType="protocol" arguments="${escapeXml(launch)}"/></actions>` : '';
+    return `<toast${open}><visual><binding template="ToastGeneric"><text>${escapeXml(toastTitle(result))}</text>`
+        + `<text>${escapeXml(toastLines(result).join('\n'))}</text></binding></visual>${actions}</toast>`;
 }
 
 /**
  * PowerShell (Windows PowerShell 5.1) script that shows the toast under the PowerShell app id. The XML travels as
  * base64: PowerShell treats typographic quotes (’ ‘ “ ”) in titles as string delimiters.
+ * With `lyrics` (absolute path of the lyrics template) a click opens that file (lyrics-link.js).
  */
-function toastScript(result) {
-    const xml = Buffer.from(toastXml(result), 'utf8').toString('base64');
+function toastScript(result, {lyrics} = {}) {
+    const xml = Buffer.from(toastXml(result, lyrics ? {launch: LyricsLink.uri()} : {}), 'utf8').toString('base64');
     return [
+        ...(lyrics ? LyricsLink.registerScript(lyrics) : []),
         '[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null',
         '[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null',
         '$xml = New-Object Windows.Data.Xml.Dom.XmlDocument',
@@ -80,7 +87,7 @@ function powershellArgs(script) {
 const NOTIFIERS = {
     console: (result, {write}) => write(text(result)),
     json: (result, {write}) => write(`${JSON.stringify(result, null, 2)}\n`),
-    toast: (result, {run}) => run('powershell.exe', powershellArgs(toastScript(result)))
+    toast: (result, {run, lyrics}) => run('powershell.exe', powershellArgs(toastScript(result, {lyrics})))
 };
 
 /** Runs the named notifiers in order; unknown names fail before anything is sent. */

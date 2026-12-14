@@ -6,7 +6,7 @@
 //   --count N  --order random|oldest|newest  --seed TEXT  --all (every missing song)
 //   --notify console,json,toast  --refresh (ignore the cache)  --max-age DAYS
 //   --config PATH (default suggest-tracks.json in the repo root, optional)  --data PATH  --cache PATH
-// Scheduling on Windows: tools/suggest-tracks/schedule.ps1 (daily time or at logon).
+// Windows: schedule with tools/suggest-tracks/schedule.ps1 (daily or at logon); a click on the toast opens lyrics.txt.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,7 +29,8 @@ const DEFAULTS = {
     notify: ['console'],
     maxAgeDays: 30,
     cache: path.join(ROOT, '.cache', 'catalogue.json'),
-    data: undefined                                 // public/data.js
+    data: undefined,                                // public/data.js
+    lyrics: path.join(ROOT, 'lyrics.txt')           // opened by a click on the toast
 };
 
 /** Options: defaults <- config file <- arguments. Relative paths in a config file are relative to the file. */
@@ -38,7 +39,7 @@ function options(args) {
     let config = {};
     if (fs.existsSync(configFile)) {
         config = JSON.parse(fs.readFileSync(configFile, 'utf8'));
-        for (const key of ['cache', 'data']) if (config[key]) config[key] = path.resolve(path.dirname(configFile), config[key]);
+        for (const key of ['cache', 'data', 'lyrics']) if (config[key]) config[key] = path.resolve(path.dirname(configFile), config[key]);
     } else if (args.config) {
         throw new Error(`config ${args.config} not found`);
     }
@@ -106,7 +107,7 @@ async function main(argv) {
     }
     const opts = options(args);
     const result = await suggest(opts, {refresh: args.refresh, all: args.all});
-    Notifiers.notify(result, opts.notify, context);
+    Notifiers.notify(result, opts.notify, {...context, lyrics: opts.lyrics});
     return 0;
 }
 

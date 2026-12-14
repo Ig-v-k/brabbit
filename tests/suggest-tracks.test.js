@@ -7,6 +7,7 @@ const Catalogue = require('../tools/suggest-tracks/catalogue.js');
 const Source = require('../tools/suggest-tracks/source.js');
 const {pick, random, dailySeed} = require('../tools/suggest-tracks/pick.js');
 const Notifiers = require('../tools/suggest-tracks/notifiers.js');
+const LyricsLink = require('../tools/suggest-tracks/lyrics-link.js');
 const {DEFAULTS, suggest, parseArgs, options} = require('../tools/suggest-tracks.js');
 
 const group = (title, extra = {}) => ({id: `g-${title}`, title, 'primary-type': 'Album', 'secondary-types': [], 'first-release-date': '2001-02-03', ...extra});
@@ -83,6 +84,25 @@ test('notifiers: console text, XML-safe toast, encoded PowerShell, unknown names
     assert.equal(sent.length, 2);
 });
 
+test('lyrics link: a toast click opens the lyrics template through a per-user protocol', () => {
+    const result = {suggestions: [{track: 'A', album: 'B', year: 2001}], missing: 1, total: 2};
+    const xml = Notifiers.toastXml(result, {launch: LyricsLink.uri()});
+    assert.match(xml, /^<toast activationType="protocol" launch="brabbit-lyrics:">/);
+    assert.match(xml, /<actions><action content="Open lyrics.txt" activationType="protocol" arguments="brabbit-lyrics:"\/><\/actions><\/toast>$/);
+    assert.doesNotMatch(Notifiers.toastXml(result), /launch|actions/);
+    const file = 'C:\\Music ’n’ Lyrics\\lyrics.txt';
+    assert.equal(LyricsLink.openCommand(file), `explorer.exe "${file}"`);
+    const script = Notifiers.toastScript(result, {lyrics: file});
+    assert.match(script, /HKCU:\\Software\\Classes\\brabbit-lyrics/);
+    assert.doesNotMatch(script, /’/);
+    const encoded = [...script.matchAll(/FromBase64String\('([^']+)'\)/g)].map(match => Buffer.from(match[1], 'base64').toString('utf8'));
+    assert.deepEqual(encoded, [LyricsLink.openCommand(file), xml]);
+    assert.doesNotMatch(Notifiers.toastScript(result), /HKCU|launch/);
+    const sent = [];
+    Notifiers.notify(result, ['toast'], {run: (command, args) => sent.push(Buffer.from(args.at(-1), 'base64').toString('utf16le')), lyrics: file});
+    assert.match(sent[0], /brabbit-lyrics/);
+});
+
 test('browseAll reads every page until the count is reached', async () => {
     const urls = [];
     const getPage = async url => {
@@ -143,6 +163,9 @@ test('parseArgs and options: flags override the config file, bad values rejected
     assert.equal(opts.count, 2);
     assert.deepEqual(opts.notify, ['toast']);
     assert.equal(opts.cache, path.join(dir, 'cache.json'));
+    assert.equal(opts.lyrics, path.join(__dirname, '..', 'lyrics.txt'));
+    fs.writeFileSync(config, JSON.stringify({lyrics: 'paste.txt'}));
+    assert.equal(options({config}).lyrics, path.join(dir, 'paste.txt'));
     assert.deepEqual(parseArgs(['--notify', 'console, toast', '--refresh']), {notify: ['console', 'toast'], refresh: true});
     assert.throws(() => parseArgs(['--count', '0']), /positive integer/);
     assert.throws(() => parseArgs(['--count']), /needs a value/);
