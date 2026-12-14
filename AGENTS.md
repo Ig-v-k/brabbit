@@ -29,6 +29,7 @@ npm run hooks                 # once per clone: enable the commit-msg hook (.git
 node tools/brabbit.js help    # lyrics tool: add / update / check / fix tracks in public/data.js
 npm run dictionary            # refresh public/syllables.js (per release, after adding tracks)
 npm run dates                 # verify track dates against MusicBrainz (--apply: earlier dates only)
+npm run suggest               # songs not in the data yet (docs/SUGGEST.md; schedule: tools/suggest-tracks/schedule.ps1)
 ```
 
 No build step and no runtime dependencies ([ADR-0002](docs/adr/0002-no-build-no-dependencies.md)). Open
@@ -80,6 +81,7 @@ public/js/ui/              Format, Dom and one module per page block (pure text 
 public/js/version.js       page version, equal to package.json
 public/js/main.js          composition root: data -> songs -> page blocks
 tools/brabbit.js           lyrics tool: Node API + CLI
+tools/suggest-tracks.js    songs missing from the data: MusicBrainz catalogue, cache, notifiers
 tools/checks/              repository checks (commit message, changelog, docs links, ADR index)
 tests/                     node:test unit tests
 docs/                      architecture, metrics, data, roadmap, ADRs

@@ -3,3 +3,5 @@ node_modules/
 .idea/shelf/
 .DS_Store
 Thumbs.db
+.cache/
+suggest-tracks.json

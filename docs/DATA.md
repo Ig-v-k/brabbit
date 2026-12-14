@@ -39,7 +39,7 @@ Defined once in `public/js/lyrics.js`:
 ## Sources and rights
 
 Lyrics belong to their rights holders (see the page footer). The project stores them only to compute statistics.
-Use official releases for titles. Dates are verified with `npm run dates` against MusicBrainz (earliest evidence wins). Never copy lyrics into docs, tests, issues or commit messages.
+Songs not in the data yet: `npm run suggest` ([SUGGEST.md](SUGGEST.md)). Use official releases for titles. Dates are verified with `npm run dates` against MusicBrainz (earliest evidence wins). Never copy lyrics into docs, tests, issues or commit messages.
 
 ## Quality backlog
 
