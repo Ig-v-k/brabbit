@@ -140,6 +140,8 @@ test('parseArgs and options: flags override the config file, bad values rejected
     assert.deepEqual(parseArgs(['--notify', 'console, toast', '--refresh']), {notify: ['console', 'toast'], refresh: true});
     assert.throws(() => parseArgs(['--count', '0']), /positive integer/);
     assert.throws(() => parseArgs(['--count']), /needs a value/);
+    assert.deepEqual(parseArgs(['toast', 'console,json']), {notify: ['toast', 'console', 'json']});
     assert.throws(() => parseArgs(['--wat']), /unknown argument/);
+    assert.throws(() => parseArgs(['pager']), /unknown argument pager \(notifiers: console, json, toast\)/);
     assert.throws(() => options({config: path.join(dir, 'missing.json')}), /not found/);
 });

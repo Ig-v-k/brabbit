@@ -8,8 +8,9 @@ to notifiers. It is a maintainer tool, independent of the page and of the metric
 npm run suggest                                   # 3 suggestions in the console (same picks all day)
 npm run suggest -- --count 5 --order oldest       # five oldest missing songs
 npm run suggest -- --all                          # every missing song, oldest first
-npm run suggest -- --notify toast                 # Windows notification instead of console
-npm run suggest -- --notify json                  # machine-readable result for other systems
+npm run suggest toast                             # Windows notification instead of console
+npm run suggest toast console                     # both (same as -- --notify toast,console)
+npm run suggest json                              # machine-readable result for other systems
 npm run suggest -- --refresh                      # ignore the cache, read MusicBrainz again
 ```
 

@@ -2,6 +2,7 @@
 // Suggests songs that are not in the data yet: the artist's catalogue (MusicBrainz, cached) minus public/data.js,
 // a few picks, sent to notifiers (console, json, Windows toast). Independent of the page; usable as a Node API.
 //   node tools/suggest-tracks.js                       3 suggestions in the console (picks change once a day)
+//   node tools/suggest-tracks.js toast                 notifier names as words: npm run suggest toast console
 //   --count N  --order random|oldest|newest  --seed TEXT  --all (every missing song)
 //   --notify console,json,toast  --refresh (ignore the cache)  --max-age DAYS
 //   --config PATH (default suggest-tracks.json in the repo root, optional)  --data PATH  --cache PATH
@@ -78,7 +79,9 @@ function parseArgs(argv) {
         else if (arg === '--config') args.config = path.resolve(value(i++));
         else if (arg === '--data') args.data = path.resolve(value(i++));
         else if (arg === '--cache') args.cache = path.resolve(value(i++));
-        else throw new Error(`unknown argument ${arg}`);
+        else if (!arg.startsWith('-') && arg.split(',').every(name => Notifiers.NOTIFIERS[name])) {
+            args.notify = [...(args.notify || []), ...arg.split(',')];
+        } else throw new Error(`unknown argument ${arg} (notifiers: ${Object.keys(Notifiers.NOTIFIERS).join(', ')})`);
     }
     if (args.count !== undefined && !(Number.isInteger(args.count) && args.count > 0)) throw new Error('--count must be a positive integer');
     return args;
