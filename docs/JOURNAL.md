@@ -4,6 +4,32 @@ One entry per working session, newest first: what was done, what it changed in t
 questions and the next step. The journal is the hand-over between sessions (people and agents); CHANGELOG is for
 readers of the site, ROADMAP for the plan, ADRs for the reasons.
 
+## 2026-12-14 (toast opens lyrics.txt)
+
+### Branches
+
+`feat/toast-open-lyrics` starts from `feat/suggest-tracks`.
+
+### Done
+
+| Area | Result |
+|---|---|
+| Track suggestions | a click on the toast (or its "Open lyrics.txt" button) opens `lyrics.txt` in its default app; protocol `brabbit-lyrics:` registered per user by each toast run (`lyrics-link.js`, [SUGGEST.md](SUGGEST.md#schedule-windows)); config key `lyrics` |
+
+### Decisions
+
+- Protocol link instead of a COM activator: Windows opens protocol links from toasts of any app, no process waits.
+- `explorer.exe "<file>"` as the command: the file opens in the user's default editor.
+
+### Open questions
+
+- Verified: protocol opens the file (Notepad++). The toast itself could not be shown in this session
+  (`WpnUserService` stopped: "notification platform unavailable", also for the old toast); click to be checked by hand.
+
+### Next
+
+Unchanged: merge the chain into `master`, release v2.2.0.
+
 ## 2026-12-14
 
 ### Branches

@@ -32,7 +32,7 @@ Suggested to add:
 | songs | `suggest-tracks/catalogue.js` | one entry per title (case, quotes, apostrophes and `(feat. …)` ignored), earliest year wins; skits, intros, interludes, instrumentals, remixes, edits, live takes and video tracks dropped |
 | missing | `suggest-tracks/catalogue.js` | catalogue titles that are not data titles (same key) |
 | picks | `suggest-tracks/pick.js` | `random` (seeded by the date: changes once a day), `oldest`, `newest` |
-| delivery | `suggest-tracks/notifiers.js` | `console`, `json`, `toast` (Windows notification through PowerShell, no dependencies) |
+| delivery | `suggest-tracks/notifiers.js` | `console`, `json`, `toast` (Windows notification through PowerShell, no dependencies; a click opens `lyrics.txt`, `lyrics-link.js`) |
 
 Titles are matched by name only: a data track whose title differs from the official one (a typo, another spelling)
 shows up as missing. Censored spellings on some releases can appear as separate songs.
@@ -52,7 +52,7 @@ override the file, the file overrides the defaults. Template: [tools/suggest-tra
 | `secondaryTypes` | `[]` | allowed secondary types, e.g. `["Soundtrack"]` adds "8 Mile"-like soundtracks |
 | `exclude` | skits, intros, … | regular expression (case-insensitive) for titles that are not songs |
 | `artist` | Eminem's MusicBrainz id | artist |
-| `cache`, `data` | `.cache/catalogue.json`, `public/data.js` | paths, relative to the config file |
+| `cache`, `data`, `lyrics` | `.cache/catalogue.json`, `public/data.js`, `lyrics.txt` | paths, relative to the config file; `lyrics` opens on a toast click |
 
 ## Schedule (Windows)
 
@@ -74,6 +74,12 @@ brabbit · 208/250 not added
 1 │ Walk on Water · Revival · 2017
 2 │ Drop the Bomb on ’Em · Relap… · 2009
 ```
+
+A click on the toast (or its "Open lyrics.txt" button) opens `lyrics.txt` in its default app: paste the lyrics,
+save, close and add the track as the template says (`node tools/brabbit.js add ... --file lyrics.txt`). Windows
+starts links from toasts, so the toast opens `brabbit-lyrics:`, a protocol each toast run registers for the current
+user (`HKCU\Software\Classes\brabbit-lyrics`, no admin) with the absolute path of the file
+(`suggest-tracks/lyrics-link.js`). Remove it with `Remove-Item HKCU:\Software\Classes\brabbit-lyrics -Recurse`.
 
 Toasts appear under "Windows PowerShell" in the notification centre. A missed daily run starts when the computer is
 on again; the logon trigger waits one minute.
