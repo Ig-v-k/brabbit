@@ -4,6 +4,34 @@ One entry per working session, newest first: what was done, what it changed in t
 questions and the next step. The journal is the hand-over between sessions (people and agents); CHANGELOG is for
 readers of the site, ROADMAP for the plan, ADRs for the reasons.
 
+## 2026-12-14
+
+### Branches
+
+`feat/suggest-tracks` starts from `feat/track-dates` (chain: `master ── … ── feat/track-dates ── feat/suggest-tracks`);
+merging it into `master` brings the whole chain.
+
+### Done
+
+| Area | Result |
+|---|---|
+| Track suggestions | `npm run suggest`: MusicBrainz catalogue (official Album/EP groups, all official releases), cached 30 days in `.cache/`, minus the data, 3 daily-seeded picks; notifiers console / json / Windows toast; `schedule.ps1` registers a Task Scheduler task (daily time and/or logon); optional personal `suggest-tracks.json` ([SUGGEST.md](SUGGEST.md), [ADR-0008](adr/0008-track-suggestions.md)) |
+
+### Numbers
+
+Catalogue 250 songs (15 release groups), 208 not in the data; 42 of 46 data tracks matched, the other 4 are singles,
+a soundtrack and a compilation track (outside the default types). First fetch about 2 minutes, cached runs about 1 s.
+
+### Decisions
+
+- Title-only matching (case, quotes, apostrophes, `feat.` ignored); censored spellings can appear twice.
+- Toast XML passed to PowerShell as base64: typographic quotes in titles are string delimiters in PowerShell.
+
+### Next
+
+1. Merge the chain into `master`, release v2.2.0 (unchanged from 2026-12-10).
+2. Phase 4 coverage table can reuse the suggest catalogue.
+
 ## 2026-12-10
 
 ### Branches
