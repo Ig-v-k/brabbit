@@ -66,6 +66,15 @@ Start-ScheduledTask -TaskName 'brabbit suggest tracks'             # run it now
 .\tools\suggest-tracks\schedule.ps1 -Remove
 ```
 
+A toast shows a one-line title and up to three suggestions, one line each (long titles and albums are cut with `…`,
+the year stays): Windows shows at most three text elements in a toast.
+
+```
+brabbit · 208/250 not added
+1 │ Walk on Water · Revival · 2017
+2 │ Drop the Bomb on ’Em · Relap… · 2009
+```
+
 Toasts appear under "Windows PowerShell" in the notification centre. A missed daily run starts when the computer is
 on again; the logon trigger waits one minute.
 

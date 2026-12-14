@@ -62,7 +62,13 @@ test('notifiers: console text, XML-safe toast, encoded PowerShell, unknown names
     const result = {suggestions: [{track: 'A & B', album: 'Album', year: 2001}, {track: 'C', album: 'D', year: null}], missing: 5, total: 9};
     assert.equal(Notifiers.text(result), 'brabbit: 5 of 9 catalogue songs are not in the data\nSuggested to add:\n  1. A & B — Album (2001)\n  2. C — D\n');
     assert.match(Notifiers.text({suggestions: [], missing: 0, total: 9}), /all 9 catalogue songs are in the data/);
-    assert.match(Notifiers.toastXml(result), /<text>A &amp; B — Album \(2001\)<\/text>/);
+    assert.equal(Notifiers.toastXml(result), '<toast><visual><binding template="ToastGeneric"><text>brabbit · 5/9 not added</text>'
+        + '<text>1 │ A &amp; B · Album · 2001\n2 │ C · D</text></binding></visual></toast>');
+    const long = Notifiers.toastLines({suggestions: [1, 2, 3, 4].map(i => ({track: `A Very Long Song Title Number ${i}`, album: 'Some Album', year: 2000}))});
+    assert.equal(long.length, 3);
+    assert.ok(long.every(line => [...line].length <= 40 && line.endsWith('… · 2000')), long.join('\n'));
+    assert.equal(Notifiers.fit('short', 40), 'short');
+    assert.equal(Notifiers.toastTitle({missing: 0, total: 9}), 'brabbit · all 9 added');
     const quoted = Notifiers.toastScript({suggestions: [{track: 'Drop ’Em \'n\' “Go”', album: 'A', year: 1}], missing: 1, total: 1});
     assert.doesNotMatch(quoted, /[’“]|Drop/);
     assert.match(Buffer.from(/FromBase64String\('([^']+)'\)/.exec(quoted)[1], 'base64').toString('utf8'), /Drop ’Em &apos;n&apos; “Go”/);

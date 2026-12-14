@@ -23,12 +23,37 @@ function text(result) {
 const escapeXml = value => String(value).replace(/[<>&"']/g, char =>
     ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;'})[char]);
 
-/** Toast XML (Windows ToastGeneric): headline + up to three lines. */
+/** Width of one toast line in characters; longer lines wrap and push the last suggestion out. */
+const TOAST_WIDTH = 40;
+
+/** Cut to `width` characters with an ellipsis. */
+function fit(value, width) {
+    const chars = [...String(value)];
+    return chars.length <= width ? chars.join('') : `${chars.slice(0, width - 1).join('').trimEnd()}…`;
+}
+
+/** Toast title, one line: "brabbit · 208/250 not added". */
+function toastTitle({missing, total}) {
+    return missing ? `brabbit · ${missing}/${total} not added` : `brabbit · all ${total} added`;
+}
+
+/** Toast body lines, console style: "1 │ Title · Album · 2010", one toast line each; the year is never cut. */
+function toastLines({suggestions}) {
+    if (!suggestions.length) return ['Nothing to add.'];
+    return suggestions.slice(0, 3).map(({track, album, year}, i) => {
+        const head = `${i + 1} │ `;
+        const tail = year ? ` · ${year}` : '';
+        return head + fit([track, album].filter(Boolean).join(' · '), TOAST_WIDTH - head.length - tail.length) + tail;
+    });
+}
+
+/**
+ * Toast XML (Windows ToastGeneric). Windows shows at most three text elements (title up to 2 lines, body up to 4),
+ * so the title is one short line and all suggestions share one body element, one line each.
+ */
 function toastXml(result) {
-    const lines = result.suggestions.slice(0, 3).map(label);
-    const body = lines.length ? lines : ['Nothing to add.'];
-    return `<toast><visual><binding template="ToastGeneric"><text>${escapeXml(headline(result))}</text>`
-        + `${body.map(line => `<text>${escapeXml(line)}</text>`).join('')}</binding></visual></toast>`;
+    return `<toast><visual><binding template="ToastGeneric"><text>${escapeXml(toastTitle(result))}</text>`
+        + `<text>${escapeXml(toastLines(result).join('\n'))}</text></binding></visual></toast>`;
 }
 
 /**
@@ -65,4 +90,4 @@ function notify(result, names, context) {
     names.forEach(name => NOTIFIERS[name](result, context));
 }
 
-module.exports = {NOTIFIERS, label, headline, text, escapeXml, toastXml, toastScript, powershellArgs, notify};
+module.exports = {NOTIFIERS, label, headline, text, escapeXml, fit, toastTitle, toastLines, toastXml, toastScript, powershellArgs, notify};
