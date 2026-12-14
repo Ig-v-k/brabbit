@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "order": "random",
+  "notify": ["console"],
+  "maxAgeDays": 30,
+  "primaryTypes": ["Album", "EP"],
+  "secondaryTypes": []
+}

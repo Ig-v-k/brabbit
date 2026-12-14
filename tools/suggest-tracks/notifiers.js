@@ -1,0 +1,68 @@
+// Notifiers: where suggestions go. Each notifier takes the result {suggestions, missing, total, ...} and a context
+// {write, run}; text builders are pure, side effects go through the context so tests (and other systems) can swap them.
+// Add a notifier: one function here, registered in NOTIFIERS by name.
+
+/** "Title — Album (2010)" */
+function label({track, album, year}) {
+    return `${track} — ${album}${year ? ` (${year})` : ''}`;
+}
+
+/** Headline: how many catalogue songs are missing. */
+function headline({missing, total}) {
+    return missing ? `brabbit: ${missing} of ${total} catalogue songs are not in the data` : `brabbit: all ${total} catalogue songs are in the data`;
+}
+
+/** Plain text for a console: headline, numbered suggestions, optional warning. */
+function text(result) {
+    const lines = [headline(result)];
+    if (result.suggestions.length) lines.push('Suggested to add:', ...result.suggestions.map((song, i) => `  ${i + 1}. ${label(song)}`));
+    if (result.warning) lines.push(`warning: ${result.warning}`);
+    return `${lines.join('\n')}\n`;
+}
+
+const escapeXml = value => String(value).replace(/[<>&"']/g, char =>
+    ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;'})[char]);
+
+/** Toast XML (Windows ToastGeneric): headline + up to three lines. */
+function toastXml(result) {
+    const lines = result.suggestions.slice(0, 3).map(label);
+    const body = lines.length ? lines : ['Nothing to add.'];
+    return `<toast><visual><binding template="ToastGeneric"><text>${escapeXml(headline(result))}</text>`
+        + `${body.map(line => `<text>${escapeXml(line)}</text>`).join('')}</binding></visual></toast>`;
+}
+
+/**
+ * PowerShell (Windows PowerShell 5.1) script that shows the toast under the PowerShell app id. The XML travels as
+ * base64: PowerShell treats typographic quotes (’ ‘ “ ”) in titles as string delimiters.
+ */
+function toastScript(result) {
+    const xml = Buffer.from(toastXml(result), 'utf8').toString('base64');
+    return [
+        '[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null',
+        '[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null',
+        '$xml = New-Object Windows.Data.Xml.Dom.XmlDocument',
+        `$xml.LoadXml([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${xml}')))`,
+        "$appId = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe'",
+        '[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($appId).Show([Windows.UI.Notifications.ToastNotification]::new($xml))'
+    ].join('\n');
+}
+
+/** powershell.exe arguments for a script (UTF-16LE base64, no quoting issues). */
+function powershellArgs(script) {
+    return ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')];
+}
+
+const NOTIFIERS = {
+    console: (result, {write}) => write(text(result)),
+    json: (result, {write}) => write(`${JSON.stringify(result, null, 2)}\n`),
+    toast: (result, {run}) => run('powershell.exe', powershellArgs(toastScript(result)))
+};
+
+/** Runs the named notifiers in order; unknown names fail before anything is sent. */
+function notify(result, names, context) {
+    const unknown = names.filter(name => !NOTIFIERS[name]);
+    if (unknown.length) throw new Error(`unknown notifier ${unknown.join(', ')} (${Object.keys(NOTIFIERS).join(', ')})`);
+    names.forEach(name => NOTIFIERS[name](result, context));
+}
+
+module.exports = {NOTIFIERS, label, headline, text, escapeXml, toastXml, toastScript, powershellArgs, notify};

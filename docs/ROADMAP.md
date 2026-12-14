@@ -56,7 +56,8 @@ current numbers identical (add a snapshot test of the page numbers for the whole
 
 ## Phase 4 — Data coverage
 
-- [ ] Coverage table: tracks per album in the data vs. on the album
+- [x] Songs missing from the data: `npm run suggest`, notifications on a schedule ([SUGGEST.md](SUGGEST.md))
+- [ ] Coverage table: tracks per album in the data vs. on the album (can reuse the suggest catalogue)
 - [ ] Data issue template for corrections (title, album, date)
 
 ## Ideas

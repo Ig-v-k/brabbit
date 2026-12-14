@@ -10,6 +10,7 @@
     "lyrics": "node tools/brabbit.js",
     "dictionary": "node tools/dictionary.js",
     "dates": "node tools/release-dates.js",
+    "suggest": "node tools/suggest-tracks.js",
     "snapshot": "node tools/snapshot.js --write"
   },
   "author": "Ihor Vysotskyi",
