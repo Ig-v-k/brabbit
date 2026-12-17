@@ -22,6 +22,10 @@ Metric methodology changes are also logged in [docs/METRICS.md](docs/METRICS.md#
 - Methodology 2.1: whole-word repeats such as `ooh-ooh` or `win-win` count as two words instead of being
   collapsed like a stutter (catalogue: 37,769 → 37,967 words, MATTR 68.01% → 67.73%).
 
+### Data
+
+- Added "Untitled" (Recovery).
+
 ## [2.1.0] - 2026-12-10
 
 ### Added

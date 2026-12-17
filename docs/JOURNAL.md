@@ -4,6 +4,30 @@ One entry per working session, newest first: what was done, what it changed in t
 questions and the next step. The journal is the hand-over between sessions (people and agents); CHANGELOG is for
 readers of the site, ROADMAP for the plan, ADRs for the reasons.
 
+## 2026-12-17 (toast protocol diagnosis)
+
+### Done
+
+| Area | Result |
+|---|---|
+| Windows toast | Verified protocol registration in `HKCU\Software\Classes\brabbit-lyrics`; `Start-Process 'brabbit-lyrics:'` opens `lyrics.txt` in the default editor (Notepad); unit tests remain 86/86 |
+| Documentation | Added Windows toast troubleshooting and expanded the Russian `lyrics.txt` CLI workflow |
+| Data | Added "Untitled" (Recovery) and refreshed the metrics snapshot and syllable dictionary |
+
+### Numbers
+
+Catalogue: 47 tracks after adding "Untitled"; the metrics snapshot is updated from the changed data set.
+
+### Open questions
+
+The notification platform can show or deliver activation differently from the protocol handler. A scheduled task
+exit code `0` is not proof that the Windows toast was visible or that its click was delivered.
+
+### Next
+
+When a real click fails, inspect notification/Focus Assist/WpnUserService state and re-run the toast to re-register
+`brabbit-lyrics:`. The CLI workflow for adding tracks is now documented end to end.
+
 ## 2026-12-14 (toast opens lyrics.txt)
 
 ### Branches

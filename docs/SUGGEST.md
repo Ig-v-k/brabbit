@@ -75,6 +75,25 @@ brabbit · 208/250 not added
 2 │ Drop the Bomb on ’Em · Relap… · 2009
 ```
 
+### Troubleshooting Windows toasts
+
+- Run `npm run suggest -- toast` in the desktop session. A task result of `0` does not prove that Windows displayed
+  the toast; notification settings and Focus Assist may hide it.
+- Enable notifications for Windows PowerShell under Windows Settings → System → Notifications. If
+  `WpnUserService` is stopped or notifications are unavailable, repair or restart the notification platform before
+  checking the toast itself.
+- Verify the protocol registration:
+  `Get-ItemProperty 'HKCU:\Software\Classes\brabbit-lyrics\shell\open\command'`.
+  Its `(default)` value must open `lyrics.txt`, for example
+  `explorer.exe "C:\path\to\brabbit\lyrics.txt"`.
+- Test the protocol directly: `Start-Process 'brabbit-lyrics:'`. It should open `lyrics.txt` in the default text
+  editor. If this works but the toast button does not, re-run `npm run suggest -- toast` so the handler is
+  re-registered, then check notification-platform settings.
+- Re-run the scheduling script after moving or reinstalling the repository:
+  `.\tools\suggest-tracks\schedule.ps1 -Daily 09:00`.
+- Remove a stale handler with
+  `Remove-Item 'HKCU:\Software\Classes\brabbit-lyrics' -Recurse -Force`, then run the toast once to register it again.
+
 A click on the toast (or its "Open lyrics.txt" button) opens `lyrics.txt` in its default app: paste the lyrics,
 save, close and add the track as the template says (`node tools/brabbit.js add ... --file lyrics.txt`). Windows
 starts links from toasts, so the toast opens `brabbit-lyrics:`, a protocol each toast run registers for the current

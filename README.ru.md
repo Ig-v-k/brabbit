@@ -49,13 +49,25 @@ node tools/brabbit.js help    # инструмент текстов (добав�
 
 ## Добавление трека
 
-Вставьте текст в [`lyrics.txt`](lyrics.txt), затем:
+Вставьте текст в [`lyrics.txt`](lyrics.txt) ниже строк с `#`.
+Все строки, начинающиеся с `#`, инструментом игнорируются. Сначала проверьте текст:
+
+```sh
+node tools/brabbit.js check lyrics.txt
+node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt --dry-run
+```
+
+Предпросмотр ничего не меняет. Если ошибок нет, выполните добавление и обновления проекта:
 
 ```sh
 node tools/brabbit.js add --track "Title" --album "Album" --date dd.mm.yyyy --file lyrics.txt
+npm run dates -- --track "Title"
+npm run dictionary
+npm run snapshot
 npm test
 ```
 
+После успешного добавления удалите вставленный текст из [`lyrics.txt`](lyrics.txt), оставив только шаблон из комментариев.
 Подробности и правила текста: [docs/DATA.md](docs/DATA.md).
 
 ## Тексты и права
